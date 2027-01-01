@@ -179,79 +179,19 @@ Estas tasks permitem trabalhar exclusivamente com a versão pretendida, sem exec
 
 ### Integração com IntelliJ IDEA
 
-No painel Gradle do IntelliJ IDEA, as tasks específicas de cada versão estão organizadas nas seguintes categorias:
+No painel Gradle do IntelliJ, as tasks por versao aparecem em
+**Neoforge-Conjuring > Tasks > jars** (`jar_<versao>`) e
+**Neoforge-Conjuring > Tasks > runs** (`runClient_<versao>`, `runServer_<versao>`,
+`runData_<versao>`) - clique em uma para agir so naquela versao,
+sem disparar as tasks agregadas de todas.
 
-**Neoforge-Conjuring → Tasks → jars**
+No IntelliJ: **File > Open** na pasta raiz e importe como projeto Gradle.
 
-- `jar_<versão>`
+## Portar uma versao
 
-**Neoforge-Conjuring → Tasks → runs**
-
-- `runClient_<versão>`
-- `runServer_<versão>`
-- `runData_<versão>`
-
-Basta selecionar a task pretendida para executar a operação apenas na versão correspondente.
-
-### Importar o projeto
-
-Para abrir o projeto no IntelliJ IDEA:
-
-1. Selecionar **File → Open**.
-2. Escolher a pasta raiz do projeto.
-3. Importar o projeto como um projeto Gradle.
-4. Aguardar a sincronização das dependências.
-
----
-
-## 🔧 Portabilidade e manutenção de versões
-
-Para portar uma versão do Minecraft, é necessário ajustar as configurações e dependências correspondentes ao respetivo ambiente.
-
-Os principais ficheiros a considerar são:
-
-| Ficheiro | Configuração |
-|:---|:---|
-| `versions/<mc>/src/` | Código-fonte e recursos da versão |
-| `versions/<mc>/build.gradle` | Dependências específicas |
-| `versions/<mc>/gradle.properties` | Versões e intervalos de compatibilidade |
-
-Quando necessário, devem ser atualizadas as seguintes propriedades:
-
-- `minecraft_version_range`
-- `neo_version_range`
-- `mod_version`
-
-### Gestão das versões Java
-
-O projeto utiliza toolchains Java para gerir automaticamente as versões necessárias:
-
-| Versão Minecraft | JDK |
-|:---|:---:|
-| 1.21.1 | Java 21 |
-| 26.x | Java 25 |
-
-Os JDKs são provisionados automaticamente através do Gradle. **Não é necessário alterar a variável `JAVA_HOME`** para alternar entre estas versões.
-
-### Ficheiros ignorados pelo Git
-
-Os seguintes diretórios e caminhos estão incluídos no `.gitignore`:
-
-```gitignore
-.gradle/
-build/
-run/
-build/generated/sources/modMetadata/
-```
-
-Estes ficheiros e diretórios são gerados durante o desenvolvimento e compilação, não sendo necessário mantê-los no controlo de versões.
-
----
-
-<div align="center">
-
-**Conjuring Resummoned**
-
-*One project. Multiple Minecraft versions. Independent development environments.*
-
-</div>
+- Ajuste `src/` da versao, as dependencias em `versions/<mc>/build.gradle` e, se
+  necessario, `minecraft_version_range` / `neo_version_range` / `mod_version` no
+  `versions/<mc>/gradle.properties`.
+- O JDK 21 (1.21.1) e o JDK 25 (26.x) sao provisionados automaticamente; nao e preciso
+  trocar `JAVA_HOME`.
+- `.gradle/`, `build/`, `run/` e `build/generated/sources/modMetadata/` estao no `.gitignore`.
