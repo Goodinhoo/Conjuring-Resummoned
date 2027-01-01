@@ -1,0 +1,8 @@
+// Dependencias copiadas do build.gradle original (26.1.2)
+dependencies {
+    implementation "curse.maven:jei-238222:9751901"
+    implementation "curse.maven:mezzconfig-1689768:10459384"
+    implementation "curse.maven:jade-324717:9156414"
+    implementation "curse.maven:guideme-1173950:9022838"
+    implementation "curse.maven:patchouli-306770:8404543"
+}

@@ -1,0 +1,15 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    "e",
+                    "s"
+                ],
+    "key":  {
+                "e":  "conjuring_resummoned:scope_gem",
+                "s":  "conjuring_resummoned:gem_socket"
+            },
+    "result":  {
+                   "id":  "conjuring_resummoned:scope_charm",
+                   "count":  1
+               }
+}

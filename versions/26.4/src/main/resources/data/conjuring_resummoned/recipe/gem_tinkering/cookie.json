@@ -1,0 +1,14 @@
+{
+    "type":  "conjuring_resummoned:gem_tinkering",
+    "inputs":  [
+                   "conjuring_resummoned:soul_alloy",
+                   "minecraft:obsidian",
+                   "minecraft:obsidian",
+                   "minecraft:wheat",
+                   "minecraft:wheat"
+               ],
+    "result":  {
+                   "id":  "minecraft:cookie",
+                   "count":  1
+               }
+}

@@ -1,0 +1,17 @@
+{
+    "type":  "conjuring_resummoned:soulfire_forge",
+    "pattern":  [
+                    "gng",
+                    "n n",
+                    "gng"
+                ],
+    "key":  {
+                "g":  "conjuring_resummoned:soul_slice",
+                "n":  "conjuring_resummoned:soul_alloy"
+            },
+    "smeltTime":  1200,
+    "result":  {
+                   "id":  "conjuring_resummoned:stabilized_conjuring_focus",
+                   "count":  1
+               }
+}

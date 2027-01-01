@@ -1,0 +1,35 @@
+{
+    "parent":  "conjuring_resummoned:soulfire_forge",
+    "display":  {
+                    "icon":  {
+                                 "id":  "conjuring_resummoned:conjuring_scepter"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.conjuring.conjuring_scepter.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.conjuring.conjuring_scepter.description"
+                                    },
+                    "frame":  "task",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "conjuring_scepter":  {
+                                               "trigger":  "minecraft:inventory_changed",
+                                               "conditions":  {
+                                                                  "items":  [
+                                                                                {
+                                                                                    "items":  "conjuring_resummoned:conjuring_scepter"
+                                                                                }
+                                                                            ]
+                                                              }
+                                           }
+                 },
+    "requirements":  [
+                         [
+                             "conjuring_scepter"
+                         ]
+                     ]
+}

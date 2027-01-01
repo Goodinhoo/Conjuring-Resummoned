@@ -1,0 +1,15 @@
+{
+    "type":  "conjuring_resummoned:soul_weaving",
+    "inputs":  [
+                   "minecraft:glass_bottle",
+                   "conjuring_resummoned:conjuration_essence",
+                   "conjuring_resummoned:conjuration_essence",
+                   "conjuring_resummoned:conjuration_essence",
+                   "conjuring_resummoned:conjuration_essence"
+               ],
+    "result":  {
+                   "id":  "conjuring_resummoned:distilled_spirit",
+                   "count":  1
+               },
+    "transferTag":  false
+}

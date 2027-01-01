@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "conjuring_resummoned:is_brinsa",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "conjuring_resummoned:item/brinsa"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "conjuring_resummoned:item/pizza"
+    }
+  }
+}

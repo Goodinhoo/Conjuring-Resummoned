@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "conjuring_resummoned:has_soul",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "conjuring_resummoned:item/stabilized_conjuring_focus_filled"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "conjuring_resummoned:item/stabilized_conjuring_focus"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+    "type":  "conjuring_resummoned:soulfire_forge",
+    "pattern":  [
+                    "sgs",
+                    "gng",
+                    "sgs"
+                ],
+    "key":  {
+                "s":  "conjuring_resummoned:conjuration_essence",
+                "g":  "minecraft:iron_ingot",
+                "n":  "minecraft:nether_star"
+            },
+    "smeltTime":  1200,
+    "result":  {
+                   "id":  "conjuring_resummoned:soul_slice",
+                   "count":  2
+               }
+}

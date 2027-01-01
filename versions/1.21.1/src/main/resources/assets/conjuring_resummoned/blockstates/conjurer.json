@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=true": {
+      "model": "conjuring_resummoned:block/conjurer"
+    },
+    "active=false": {
+      "model": "conjuring_resummoned:block/conjurer_off"
+    }
+  }
+}

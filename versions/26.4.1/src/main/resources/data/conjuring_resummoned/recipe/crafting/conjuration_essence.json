@@ -1,0 +1,13 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "ingredients":  [
+                        "conjuring_resummoned:lesser_conjuration_essence",
+                        "conjuring_resummoned:lesser_conjuration_essence",
+                        "conjuring_resummoned:lesser_conjuration_essence",
+                        "conjuring_resummoned:lesser_conjuration_essence"
+                    ],
+    "result":  {
+                   "id":  "conjuring_resummoned:conjuration_essence",
+                   "count":  1
+               }
+}

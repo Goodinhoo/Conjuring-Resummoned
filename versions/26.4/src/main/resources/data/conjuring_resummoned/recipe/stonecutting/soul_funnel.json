@@ -1,0 +1,7 @@
+{
+    "type":  "minecraft:stonecutting",
+    "ingredient":  "minecraft:polished_blackstone",
+    "result":  {
+                   "id":  "conjuring_resummoned:soul_funnel"
+               }
+}

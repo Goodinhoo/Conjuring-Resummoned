@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "conjuring_resummoned:blackstone_pedestal",
+    "conjuring_resummoned:soul_weaver",
+    "conjuring_resummoned:conjurer",
+    "conjuring_resummoned:soulfire_forge",
+    "conjuring_resummoned:gem_tinkerer",
+    "conjuring_resummoned:soul_funnel"
+  ]
+}

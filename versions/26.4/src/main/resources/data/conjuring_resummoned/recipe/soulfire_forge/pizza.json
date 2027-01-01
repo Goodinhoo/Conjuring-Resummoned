@@ -1,0 +1,19 @@
+{
+    "type":  "conjuring_resummoned:soulfire_forge",
+    "pattern":  [
+                    "kek",
+                    "epe",
+                    "bbb"
+                ],
+    "key":  {
+                "e":  "minecraft:sweet_berries",
+                "p":  "minecraft:cooked_porkchop",
+                "b":  "minecraft:bread",
+                "k":  "minecraft:dried_kelp"
+            },
+    "smeltTime":  120,
+    "result":  {
+                   "id":  "conjuring_resummoned:pizza",
+                   "count":  1
+               }
+}

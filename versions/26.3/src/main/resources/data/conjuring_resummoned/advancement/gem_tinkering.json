@@ -1,0 +1,28 @@
+{
+    "parent":  "conjuring_resummoned:soul_alloy_tools",
+    "display":  {
+                    "icon":  {
+                                 "id":  "conjuring_resummoned:gem_tinkerer"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.conjuring.gem_tinkerer.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.conjuring.gem_tinkerer.description"
+                                    },
+                    "frame":  "goal",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "gem_tinkerer":  {
+                                          "trigger":  "conjuring_resummoned:gem_tinkering"
+                                      }
+                 },
+    "requirements":  [
+                         [
+                             "gem_tinkerer"
+                         ]
+                     ]
+}

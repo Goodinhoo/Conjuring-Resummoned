@@ -1,0 +1,35 @@
+{
+    "parent":  "conjuring_resummoned:soulfire_forge",
+    "display":  {
+                    "icon":  {
+                                 "id":  "conjuring_resummoned:soul_alloy"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.conjuring.soul_alloy.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.conjuring.soul_alloy.description"
+                                    },
+                    "frame":  "task",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "soul_alloy":  {
+                                        "trigger":  "minecraft:inventory_changed",
+                                        "conditions":  {
+                                                           "items":  [
+                                                                         {
+                                                                             "items":  "conjuring_resummoned:soul_alloy"
+                                                                         }
+                                                                     ]
+                                                       }
+                                    }
+                 },
+    "requirements":  [
+                         [
+                             "soul_alloy"
+                         ]
+                     ]
+}

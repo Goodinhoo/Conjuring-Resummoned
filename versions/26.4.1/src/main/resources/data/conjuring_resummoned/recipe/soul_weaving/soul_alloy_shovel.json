@@ -1,0 +1,15 @@
+{
+    "type":  "conjuring_resummoned:soul_weaving",
+    "inputs":  [
+                   "minecraft:netherite_shovel",
+                   "conjuring_resummoned:soul_slice",
+                   "conjuring_resummoned:soul_alloy",
+                   "conjuring_resummoned:soul_alloy",
+                   "conjuring_resummoned:soul_alloy"
+               ],
+    "result":  {
+                   "id":  "conjuring_resummoned:soul_alloy_shovel",
+                   "count":  1
+               },
+    "transferTag":  true
+}

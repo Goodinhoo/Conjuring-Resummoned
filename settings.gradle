@@ -1,0 +1,20 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url = 'https://maven.neoforged.net/releases' }
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'Neoforge-Conjuring'
+
+// Uma subpasta por versao do Minecraft (1.21.1 + 26.x), cada uma com src proprio
+include 'versions:1.21.1'
+include 'versions:26.1.2'
+include 'versions:26.2'
+include 'versions:26.3'
+include 'versions:26.4'
+include 'versions:26.4.1'

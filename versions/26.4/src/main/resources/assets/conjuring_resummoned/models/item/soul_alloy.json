@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "conjuring_resummoned:item/soul_alloy"
+  }
+}

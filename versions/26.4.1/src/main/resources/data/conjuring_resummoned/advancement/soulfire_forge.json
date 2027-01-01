@@ -1,0 +1,35 @@
+{
+    "parent":  "conjuring_resummoned:root",
+    "display":  {
+                    "icon":  {
+                                 "id":  "conjuring_resummoned:soulfire_forge"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.conjuring.soulfire_forge.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.conjuring.soulfire_forge.description"
+                                    },
+                    "frame":  "task",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "soulfire_forge":  {
+                                            "trigger":  "minecraft:inventory_changed",
+                                            "conditions":  {
+                                                               "items":  [
+                                                                             {
+                                                                                 "items":  "conjuring_resummoned:soulfire_forge"
+                                                                             }
+                                                                         ]
+                                                           }
+                                        }
+                 },
+    "requirements":  [
+                         [
+                             "soulfire_forge"
+                         ]
+                     ]
+}

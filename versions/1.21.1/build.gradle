@@ -1,0 +1,5 @@
+dependencies {
+    implementation "curse.maven:jei-238222:5846880"
+    implementation "curse.maven:jade-324717:6291517"
+    implementation "curse.maven:guideme-1173950:6396436"
+}

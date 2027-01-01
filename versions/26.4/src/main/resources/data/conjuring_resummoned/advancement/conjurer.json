@@ -1,0 +1,35 @@
+{
+    "parent":  "conjuring_resummoned:soul_alloy",
+    "display":  {
+                    "icon":  {
+                                 "id":  "conjuring_resummoned:conjurer"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.conjuring.conjurer.title"
+                              },
+                    "description":  {
+                                        "translate":  "advancement.conjuring.conjurer.description"
+                                    },
+                    "frame":  "goal",
+                    "show_toast":  true,
+                    "announce_to_chat":  true,
+                    "hidden":  false
+                },
+    "criteria":  {
+                     "conjurer":  {
+                                      "trigger":  "minecraft:inventory_changed",
+                                      "conditions":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "items":  "conjuring_resummoned:conjurer"
+                                                                       }
+                                                                   ]
+                                                     }
+                                  }
+                 },
+    "requirements":  [
+                         [
+                             "conjurer"
+                         ]
+                     ]
+}

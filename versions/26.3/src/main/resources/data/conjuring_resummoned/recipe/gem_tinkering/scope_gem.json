@@ -1,0 +1,14 @@
+{
+    "type":  "conjuring_resummoned:gem_tinkering",
+    "inputs":  [
+                   "conjuring_resummoned:lesser_conjuration_essence",
+                   "minecraft:ender_eye",
+                   "minecraft:ender_eye",
+                   "minecraft:ender_eye",
+                   "minecraft:ender_eye"
+               ],
+    "result":  {
+                   "id":  "conjuring_resummoned:scope_gem",
+                   "count":  1
+               }
+}

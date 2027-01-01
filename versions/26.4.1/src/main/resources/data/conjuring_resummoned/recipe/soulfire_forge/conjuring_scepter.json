@@ -1,0 +1,18 @@
+{
+    "type":  "conjuring_resummoned:soulfire_forge",
+    "pattern":  [
+                    "  d",
+                    " b ",
+                    "q  "
+                ],
+    "key":  {
+                "b":  "minecraft:blaze_rod",
+                "q":  "minecraft:quartz",
+                "d":  "minecraft:diamond"
+            },
+    "smeltTime":  200,
+    "result":  {
+                   "id":  "conjuring_resummoned:conjuring_scepter",
+                   "count":  1
+               }
+}

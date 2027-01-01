@@ -1,0 +1,16 @@
+{
+    "type":  "minecraft:crafting_shaped",
+    "pattern":  [
+                    " g ",
+                    "bgb",
+                    "bgb"
+                ],
+    "key":  {
+                "b":  "minecraft:blackstone",
+                "g":  "minecraft:gilded_blackstone"
+            },
+    "result":  {
+                   "id":  "conjuring_resummoned:gem_tinkerer",
+                   "count":  1
+               }
+}

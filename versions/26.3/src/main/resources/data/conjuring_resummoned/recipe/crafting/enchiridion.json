@@ -1,0 +1,11 @@
+{
+    "type":  "minecraft:crafting_shapeless",
+    "ingredients":  [
+                        "minecraft:soul_soil",
+                        "minecraft:book"
+                    ],
+    "result":  {
+                   "id":  "conjuring_resummoned:enchiridion",
+                   "count":  1
+               }
+}
