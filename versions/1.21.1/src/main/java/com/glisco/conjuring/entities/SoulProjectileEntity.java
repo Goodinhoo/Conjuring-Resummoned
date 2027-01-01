@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -17,9 +18,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -44,15 +44,15 @@ public class SoulProjectileEntity extends SoulEntity {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
-        super.addAdditionalSaveData(output);
-        output.putFloat("Damage", damage);
+    protected void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putFloat("Damage", damage);
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-        super.readAdditionalSaveData(input);
-        damage = input.getFloatOr("Damage", 0.0f);
+    protected void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        damage = tag.contains("Damage") ? tag.getFloat("Damage") : 0.0f;
     }
 
     @Override
@@ -64,10 +64,10 @@ public class SoulProjectileEntity extends SoulEntity {
         this.remove(RemovalReason.KILLED);
 
         if (this.level() instanceof ServerLevel server) {
-            e.hurtServer(server, createDamageSource(), damage);
+            e.hurt(createDamageSource(), damage);
 
             if (!e.isAlive() && damage == 1.5f) {
-                e.spawnAtLocation(server, ConjuringItems.CONJURATION_ESSENCE.get());
+                e.spawnAtLocation(new ItemStack(ConjuringItems.CONJURATION_ESSENCE.get()));
                 ConjuringParticleEvents.EXTRACTION_RITUAL_FINISHED.spawn(server, Vec3.atLowerCornerOf(e.blockPosition()), true);
                 BlockPos pos = e.blockPosition();
                 server.playSound(null, pos, SoundEvents.ZOMBIE_VILLAGER_CURE, SoundSource.PLAYERS, 0.5f, 0);

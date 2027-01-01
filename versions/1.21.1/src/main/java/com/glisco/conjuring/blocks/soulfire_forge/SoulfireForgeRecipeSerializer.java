@@ -5,17 +5,14 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
-public final class SoulfireForgeRecipeSerializer {
-
-    private SoulfireForgeRecipeSerializer() {}
+public class SoulfireForgeRecipeSerializer implements RecipeSerializer<SoulfireForgeRecipe> {
 
     public static final MapCodec<SoulfireForgeRecipe> MAP_CODEC = SoulfireForgeRecipeModel.CODEC.flatXmap(model -> {
         List<Ingredient> inputs = new ArrayList<>(Collections.nCopies(9, null));
@@ -42,4 +39,14 @@ public final class SoulfireForgeRecipeSerializer {
     }, recipe -> DataResult.success(recipe.toModel()));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SoulfireForgeRecipe> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(MAP_CODEC.codec());
+
+    @Override
+    public MapCodec<SoulfireForgeRecipe> codec() {
+        return MAP_CODEC;
+    }
+
+    @Override
+    public StreamCodec<RegistryFriendlyByteBuf, SoulfireForgeRecipe> streamCodec() {
+        return STREAM_CODEC;
+    }
 }

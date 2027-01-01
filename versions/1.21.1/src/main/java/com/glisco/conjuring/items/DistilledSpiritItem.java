@@ -6,21 +6,20 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-import java.util.function.Consumer;
+import java.util.List;
 
 public class DistilledSpiritItem extends Item {
 
@@ -29,8 +28,8 @@ public class DistilledSpiritItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-        tooltip.accept(Component.translatable("text.conjuring.distilled_spirit_tooltip").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("text.conjuring.distilled_spirit_tooltip").withStyle(ChatFormatting.GRAY));
     }
 
     @Override
@@ -39,14 +38,14 @@ public class DistilledSpiritItem extends Item {
     }
 
     @Override
-    public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        return ItemUseAnimation.DRINK;
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.DRINK;
     }
 
     @Override
-    public InteractionResult use(Level world, Player user, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
         user.startUsingItem(hand);
-        return InteractionResult.CONSUME;
+        return InteractionResultHolder.consume(user.getItemInHand(hand));
     }
 
     @Override
@@ -57,7 +56,7 @@ public class DistilledSpiritItem extends Item {
         }
 
         if (!world.isClientSide()) {
-            user.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100));
+            user.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100));
             user.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 100));
             user.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 2000, 4));
         }

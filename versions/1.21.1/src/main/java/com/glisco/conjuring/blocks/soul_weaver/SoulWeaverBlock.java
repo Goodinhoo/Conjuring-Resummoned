@@ -5,20 +5,22 @@ import com.glisco.conjuring.blocks.ConjuringBlocks;
 import com.glisco.conjuring.items.ConjuringItems;
 import com.glisco.conjuring.items.ConjuringScepter;
 import com.glisco.conjuring.shim.ClientParticles;
+import com.glisco.conjuring.shim.Interactions;
 import com.glisco.conjuring.shim.ItemOps;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -57,6 +59,11 @@ public class SoulWeaverBlock extends BaseEntityBlock {
         return simpleCodec(SoulWeaverBlock::new);
     }
 
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -69,9 +76,9 @@ public class SoulWeaverBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (itemStack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
-        return handleUse(state, world, pos, player, hand);
+    protected ItemInteractionResult useItemOn(ItemStack itemStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (itemStack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return Interactions.toItemResult(handleUse(state, world, pos, player, hand), world.isClientSide());
     }
 
     @Override
@@ -122,6 +129,16 @@ public class SoulWeaverBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ConjuringBlocks.Entities.SOUL_WEAVER.get(), SoulWeaverBlockEntity::tick);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && !world.isClientSide()) {
+            if (world.getBlockEntity(pos) instanceof SoulWeaverBlockEntity weaver) {
+                weaver.onBroken();
+            }
+        }
+        super.onRemove(state, world, pos, newState, movedByPiston);
     }
 
     @Override

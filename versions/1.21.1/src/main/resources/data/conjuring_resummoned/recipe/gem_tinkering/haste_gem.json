@@ -1,14 +1,24 @@
 {
-    "type":  "conjuring_resummoned:gem_tinkering",
-    "inputs":  [
-                   "conjuring_resummoned:lesser_conjuration_essence",
-                   "minecraft:emerald",
-                   "minecraft:emerald",
-                   "minecraft:emerald",
-                   "minecraft:emerald"
-               ],
-    "result":  {
-                   "id":  "conjuring_resummoned:haste_gem",
-                   "count":  1
-               }
+    "type": "conjuring_resummoned:gem_tinkering",
+    "inputs": [
+        {
+            "item": "conjuring_resummoned:lesser_conjuration_essence"
+        },
+        {
+            "item": "minecraft:emerald"
+        },
+        {
+            "item": "minecraft:emerald"
+        },
+        {
+            "item": "minecraft:emerald"
+        },
+        {
+            "item": "minecraft:emerald"
+        }
+    ],
+    "result": {
+        "id": "conjuring_resummoned:haste_gem",
+        "count": 1
+    }
 }

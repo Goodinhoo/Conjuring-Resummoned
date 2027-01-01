@@ -24,7 +24,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,11 +34,11 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
@@ -52,8 +52,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -104,45 +102,49 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
-        output.store("Item", ItemStack.OPTIONAL_CODEC, this.item);
-        output.putInt("Cooldown", slownessCooldown);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Item", this.item.saveOptional(registries));
+        tag.putInt("Cooldown", slownessCooldown);
 
         if (ritualExecutor.running()) {
-            ValueOutput ritual = output.child("Ritual");
+            CompoundTag ritual = new CompoundTag();
             if (ritualEntity != null) ritual.putIntArray("Entity", UUIDUtil.uuidToIntArray(ritualEntity));
             ritual.putFloat("ParticleOffset", particleOffset);
             ritual.putFloat("Stability", ritualStability);
             CompoundTag state = new CompoundTag();
             ritualExecutor.writeState(state);
-            ritual.putBoolean("Running", state.getBooleanOr("Running", false));
-            ritual.putInt("ProcessTick", state.getIntOr("ProcessTick", 0));
+            ritual.putBoolean("Running", state.getBoolean("Running"));
+            ritual.putInt("ProcessTick", state.getInt("ProcessTick"));
+            tag.put("Ritual", ritual);
         }
 
-        savePedestals(output, pedestalPositions);
+        savePedestals(tag, pedestalPositions);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
 
-        this.item = input.read("Item", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+        if (tag.contains("Item")) {
+            this.item = ItemStack.parse(registries, tag.get("Item")).orElse(ItemStack.EMPTY);
+        } else {
+            this.item = ItemStack.EMPTY;
+        }
 
-        loadPedestals(input, pedestalPositions);
+        loadPedestals(tag, pedestalPositions);
 
-        slownessCooldown = input.getIntOr("Cooldown", 0);
+        slownessCooldown = tag.getInt("Cooldown");
 
-        var ritual = input.child("Ritual");
-        if (ritual.isPresent()) {
-            ValueInput r = ritual.get();
-            int[] uuidData = r.getIntArray("Entity").orElse(null);
-            ritualEntity = uuidData != null && uuidData.length == 4 ? UUIDUtil.uuidFromIntArray(uuidData) : null;
-            particleOffset = r.getFloatOr("ParticleOffset", 0);
-            ritualStability = r.getFloatOr("Stability", 0.1f);
+        if (tag.contains("Ritual", 10)) {
+            CompoundTag r = tag.getCompound("Ritual");
+            int[] uuidData = r.getIntArray("Entity");
+            ritualEntity = uuidData.length == 4 ? UUIDUtil.uuidFromIntArray(uuidData) : null;
+            particleOffset = r.getFloat("ParticleOffset");
+            ritualStability = r.contains("Stability") ? r.getFloat("Stability") : 0.1f;
             CompoundTag state = new CompoundTag();
-            state.putBoolean("Running", r.getBooleanOr("Running", false));
-            state.putInt("ProcessTick", r.getIntOr("ProcessTick", 0));
+            state.putBoolean("Running", r.getBoolean("Running"));
+            state.putInt("ProcessTick", r.getInt("ProcessTick"));
             ritualExecutor.readState(state);
         } else {
             ritualEntity = null;
@@ -170,11 +172,11 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
 
             Entity e = entities.get(0);
             if (e instanceof Player || e instanceof EnderDragon || e instanceof WitherBoss || !(e instanceof LivingEntity)
-                    || e.entityTags().contains("affected")) {
+                    || e.getTags().contains("affected")) {
                 return;
             }
 
-            ((LivingEntity) e).addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 15 * 20, 20));
+            ((LivingEntity) e).addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 15 * 20, 20));
             slownessCooldown = 30 * 20;
             this.setChanged();
         }
@@ -204,7 +206,7 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
             if (!(level instanceof ServerLevel serverLevel)) return false;
 
             Entity loaded = EntityType.loadEntityRecursive(
-                    Data.getCompound(this.item, "Entity"), level, EntitySpawnReason.MOB_SUMMONED, entity -> entity);
+                    Data.getCompound(this.item, "Entity"), level, entity -> entity);
             if (!(loaded instanceof Mob newEntity)) return false;
 
             final var health = newEntity.getAttribute(Attributes.MAX_HEALTH);
@@ -216,7 +218,7 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
             final var attackDamage = newEntity.getAttribute(Attributes.ATTACK_DAMAGE);
             if (attackDamage != null) attackDamage.setBaseValue(attackDamage.getBaseValue() * 1.5);
 
-            newEntity.snapTo(worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(), newEntity.getYRot(), newEntity.getXRot());
+            newEntity.moveTo(worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(), newEntity.getYRot(), newEntity.getXRot());
             level.addFreshEntity(newEntity);
 
             ConjuringParticleEvents.EXTRACTION_RITUAL_FINISHED.spawn(level, Vec3.atLowerCornerOf(worldPosition.above()), false);
@@ -250,7 +252,7 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
     }
 
     private static boolean isBlacklisted(Entity e) {
-        Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
         if (id == null) return false;
         try {
             return Conjuring.CONFIG.conjurer_config.conjurer_blacklist().contains(id.toString());
@@ -302,7 +304,7 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
 
         if (level != null) {
             BlockPos offset = BlockPos.containing(Vec3.atLowerCornerOf(pedestal.subtract(worldPosition)).normalize());
-            Direction direction = Direction.getApproximateNearest(offset.getX(), offset.getY(), offset.getZ());
+            Direction direction = Direction.getNearest(offset.getX(), offset.getY(), offset.getZ());
             ConjuringParticleEvents.PEDESTAL_REMOVED.spawn(level, Vec3.atLowerCornerOf(worldPosition), direction);
         }
 
@@ -330,8 +332,8 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
             Entity target = serverLevel.getEntity(ritualEntity);
             if (target instanceof Mob mob) {
                 var key = mob.getLootTable();
-                if (key.isPresent()) {
-                    var table = serverLevel.getServer().reloadableRegistries().getLootTable(key.get());
+                if (key != null) {
+                    var table = serverLevel.getServer().reloadableRegistries().getLootTable(key);
                     drops = extractDrops(table, serverLevel.registryAccess());
                 }
             }
@@ -364,12 +366,6 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
         ritualExecutor.cancel();
     }
 
-    @Override
-    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        onBroken();
-        super.preRemoveSideEffects(pos, state);
-    }
-
     private static List<Item> extractDrops(net.minecraft.world.level.storage.loot.LootTable table, HolderLookup.Provider registries) {
         var ops = RegistryOps.create(JsonOps.INSTANCE, registries);
         var result = net.minecraft.world.level.storage.loot.LootTable.DIRECT_CODEC.encodeStart(ops, table);
@@ -393,9 +389,9 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
                     String name = nameElement.isJsonPrimitive()
                             ? nameElement.getAsString()
                             : nameElement.getAsJsonObject().get("id").getAsString();
-                    Identifier id = Identifier.tryParse(name);
+                    ResourceLocation id = ResourceLocation.tryParse(name);
                     if (id == null) continue;
-                    Item item = BuiltInRegistries.ITEM.getValue(id);
+                    Item item = BuiltInRegistries.ITEM.get(id);
                     if (item != null) extractedDrops.add(item);
                 }
             }
@@ -467,7 +463,7 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
             funnel.particleOffset = targetEntity.getBbHeight() / 2;
             funnel.setChanged();
 
-            targetEntity.snapTo(funnel.worldPosition.getX() + 0.5f, targetEntity.getY(), funnel.worldPosition.getZ() + 0.5f,
+            targetEntity.moveTo(funnel.worldPosition.getX() + 0.5f, targetEntity.getY(), funnel.worldPosition.getZ() + 0.5f,
                     targetEntity.getYRot(), targetEntity.getXRot());
             targetEntity.setDeltaMovement(0, 0.075f, 0);
             targetEntity.setNoGravity(true);
@@ -482,7 +478,7 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
             targetEntity.setNoAi(true);
 
             final Vec3 entityTargetPos = Vec3.atLowerCornerOf(funnel.worldPosition).add(0.5, 1.85, 0.5);
-            targetEntity.snapTo(entityTargetPos.x, entityTargetPos.y, entityTargetPos.z, targetEntity.getYRot(), targetEntity.getXRot());
+            targetEntity.moveTo(entityTargetPos.x, entityTargetPos.y, entityTargetPos.z, targetEntity.getYRot(), targetEntity.getXRot());
         });
 
         PROCESS.addServerStep(20, 60, (executor, funnel) -> {
@@ -490,7 +486,7 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
             if (!(funnel.level instanceof ServerLevel serverLevel)) return;
             Entity entity = serverLevel.getEntity(funnel.ritualEntity);
             if (entity != null) {
-                entity.hurtServer(serverLevel, serverLevel.damageSources().fellOutOfWorld(), 0.01f);
+                entity.hurt(serverLevel.damageSources().fellOutOfWorld(), 0.01f);
             }
         });
 
@@ -511,7 +507,7 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
             Containers.dropItemStack(world, pos.getX(), pos.getY() + 1.25, pos.getZ(), drop);
 
             funnel.disablePedestals();
-            targetEntity.kill(world);
+            targetEntity.kill();
 
             funnel.item = ItemStack.EMPTY;
             funnel.ritualEntity = null;
@@ -530,7 +526,7 @@ public class SoulFunnelBlockEntity extends BlockEntity implements RitualCore {
             funnel.disablePedestals();
 
             Entity targetEntity = world.getEntity(funnel.ritualEntity);
-            if (targetEntity instanceof Mob mob) mob.kill(world);
+            if (targetEntity instanceof Mob mob) mob.kill();
 
             funnel.ritualEntity = null;
             funnel.setChanged();

@@ -4,7 +4,7 @@ import com.glisco.conjuring.Conjuring;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -13,7 +13,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class ChangeToolModePacket implements CustomPacketPayload {
 
-    public static final Identifier ID = Conjuring.id("toggle_tool_mode");
+    public static final ResourceLocation ID = Conjuring.id("toggle_tool_mode");
     public static final Type<ChangeToolModePacket> TYPE = new Type<>(ID);
     public static final StreamCodec<RegistryFriendlyByteBuf, ChangeToolModePacket> CODEC = StreamCodec.unit(new ChangeToolModePacket());
 

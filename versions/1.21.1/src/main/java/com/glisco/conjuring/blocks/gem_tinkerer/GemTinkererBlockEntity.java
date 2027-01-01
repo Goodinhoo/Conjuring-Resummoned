@@ -27,8 +27,6 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -61,22 +59,22 @@ public class GemTinkererBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         inventory.clear();
-        ContainerHelper.loadAllItems(input, inventory);
+        ContainerHelper.loadAllItems(tag, inventory, registries);
         CompoundTag state = new CompoundTag();
-        state.putBoolean("Running", input.getBooleanOr("Running", false));
-        state.putInt("ProcessTick", input.getIntOr("ProcessTick", 0));
+        state.putBoolean("Running", tag.getBoolean("Running"));
+        state.putInt("ProcessTick", tag.getInt("ProcessTick"));
         executor.readState(state);
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, inventory);
-        output.putBoolean("Running", executor.running());
-        output.putInt("ProcessTick", executor.getProcessTick());
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        ContainerHelper.saveAllItems(tag, inventory, registries);
+        tag.putBoolean("Running", executor.running());
+        tag.putInt("ProcessTick", executor.getProcessTick());
     }
 
     @Nullable
@@ -96,12 +94,10 @@ public class GemTinkererBlockEntity extends BlockEntity {
         if (this.level != null) WorldOps.updateIfOnServer(this.level, this.worldPosition);
     }
 
-    @Override
-    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+    public void dropContents() {
         if (this.level != null && !this.level.isClientSide()) {
-            ItemOps.scatter(this.level, pos, this.inventory);
+            ItemOps.scatter(this.level, this.getBlockPos(), this.inventory);
         }
-        super.preRemoveSideEffects(pos, state);
     }
 
     public boolean verifyRecipe() {
@@ -112,7 +108,7 @@ public class GemTinkererBlockEntity extends BlockEntity {
             testInventory.setItem(i, inventory.get(i));
         }
 
-        Optional<RecipeHolder<GemTinkererRecipe>> recipeOptional = serverLevel.recipeAccess()
+        Optional<RecipeHolder<GemTinkererRecipe>> recipeOptional = serverLevel.getRecipeManager()
                 .getRecipeFor(Conjuring.GEM_TINKERER_RECIPE_TYPE.get(), new ContainerRecipeInput(testInventory), serverLevel);
         if (recipeOptional.isEmpty()) return false;
 

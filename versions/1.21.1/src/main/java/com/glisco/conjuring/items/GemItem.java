@@ -7,9 +7,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 
-import java.util.function.Consumer;
+import java.util.List;
 
 public class GemItem extends Item {
 
@@ -25,8 +24,8 @@ public class GemItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-        tooltip.accept(TextOps.translateWithColor(modifier.translation_key, modifier.textColor));
-        tooltip.accept(Component.translatable(modifier.translation_key + ".description").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(TextOps.translateWithColor(modifier.translation_key, modifier.textColor));
+        tooltip.add(Component.translatable(modifier.translation_key + ".description").withStyle(ChatFormatting.GRAY));
     }
 }

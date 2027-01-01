@@ -5,6 +5,7 @@ import com.glisco.conjuring.blocks.ConjuringBlocks;
 import com.glisco.conjuring.blocks.soulfire_forge.SoulfireForgeRecipe;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.placement.HorizontalAlignment;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -71,7 +72,9 @@ public class SoulfireForgeJeiCategory implements IRecipeCategory<SoulfireForgeRe
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, SoulfireForgeRecipe recipe, IFocusGroup focuses) {
         builder.addRecipeArrowWidget().setPosition(62, 24);
-        builder.addText(Component.literal(recipe.getSmeltTime() / 20 + "s"), 62, 48)
+        builder.addText(Component.literal(recipe.getSmeltTime() / 20 + "s"), 26, 9)
+                .setPosition(57, 14)
+                .setTextAlignment(HorizontalAlignment.CENTER)
                 .setColor(0x3F3F3F)
                 .setShadow(false);
     }

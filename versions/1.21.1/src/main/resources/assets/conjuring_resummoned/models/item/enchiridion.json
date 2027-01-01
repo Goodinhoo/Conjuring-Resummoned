@@ -1,6 +1,14 @@
 {
-    "parent":  "item/generated",
-    "textures":  {
-                     "layer0":  "conjuring_resummoned:item/enchiridion"
-                 }
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "conjuring_resummoned:item/enchiridion"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "conjuring_resummoned:is_sandwich": 1.0
+      },
+      "model": "conjuring_resummoned:item/ice_cream_sandwich"
+    }
+  ]
 }

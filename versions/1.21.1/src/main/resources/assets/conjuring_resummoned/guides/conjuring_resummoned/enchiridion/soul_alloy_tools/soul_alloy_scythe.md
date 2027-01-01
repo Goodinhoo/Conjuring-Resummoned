@@ -16,9 +16,9 @@ Tending to a field can be a laborious task, especially when it comes to the larg
 apparatus as well as a remote reaping rig, it can diminish Potatoes and similar plant matter incredibly quickly.
 It may be upgraded using [Aspect Gems](conjuring_resummoned:basics/basic_gem_tinkering.md) in these ways:
 
-- <Color color="#007a18">≈ Haste: Improves the swiftness of swinging the Scythe.</Color>
-- <Color color="#a80f01">ღ Abundance: Might lead to finding more needles in haystacks or seeds in crops. Stacks with Fortune.</Color>
-- <Color color="#4d8184">λ Scope: Increases the reach of the Soul Harvesting ability.</Color>
+- <Color id="dark_green">≈ Haste: Improves the swiftness of swinging the Scythe.</Color>
+- <Color id="dark_red">ღ Abundance: Might lead to finding more needles in haystacks or seeds in crops. Stacks with Fortune.</Color>
+- <Color id="dark_aqua">λ Scope: Increases the reach of the Soul Harvesting ability.</Color>
 
-- <Color color="#123f89">ʊ Ignorance: Ignores a small amount of durability loss when using the tool, stacks with Unbreaking. Also makes
+- <Color id="dark_blue">ʊ Ignorance: Ignores a small amount of durability loss when using the tool, stacks with Unbreaking. Also makes
   the Soul Harvester ignore crops which haven't yet reached maturity.</Color>

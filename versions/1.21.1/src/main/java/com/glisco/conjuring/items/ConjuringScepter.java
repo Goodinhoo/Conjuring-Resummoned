@@ -4,6 +4,7 @@ import com.glisco.conjuring.blocks.BlackstonePedestalBlockEntity;
 import com.glisco.conjuring.blocks.RitualCore;
 import com.glisco.conjuring.shim.ClientParticles;
 import com.glisco.conjuring.shim.Data;
+import com.glisco.conjuring.shim.Interactions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -12,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -31,7 +33,7 @@ public class ConjuringScepter extends Item {
     }
 
     public static BlockPos getLinkingFrom(ItemStack scepter) {
-        int[] intPos = Data.get(scepter).getIntArray("LinkingFrom").orElse(new int[0]);
+        int[] intPos = Data.get(scepter).getIntArray("LinkingFrom");
         return intPos.length == 0 ? null : new BlockPos(intPos[0], intPos[1], intPos[2]);
     }
 
@@ -79,15 +81,15 @@ public class ConjuringScepter extends Item {
             String result = finishLinking(world, scepter, pos);
             switch (result) {
                 case "SUCCESS" -> {
-                    player.sendOverlayMessage(Component.translatable("item.conjuring_resummoned.conjuring_scepter.linking_success").withStyle(ChatFormatting.GREEN));
+                    player.displayClientMessage(Component.translatable("item.conjuring_resummoned.conjuring_scepter.linking_success").withStyle(ChatFormatting.GREEN), true);
                     return InteractionResult.SUCCESS;
                 }
                 case "PEDESTAL_LIMIT_REACHED" -> {
-                    player.sendOverlayMessage(Component.translatable("item.conjuring_resummoned.conjuring_scepter.max_pedestals").withStyle(ChatFormatting.RED));
+                    player.displayClientMessage(Component.translatable("item.conjuring_resummoned.conjuring_scepter.max_pedestals").withStyle(ChatFormatting.RED), true);
                     return InteractionResult.PASS;
                 }
                 case "INCORRECT_POSITION" -> {
-                    player.sendOverlayMessage(Component.translatable("item.conjuring_resummoned.conjuring_scepter.incorrect_position").withStyle(ChatFormatting.RED));
+                    player.displayClientMessage(Component.translatable("item.conjuring_resummoned.conjuring_scepter.incorrect_position").withStyle(ChatFormatting.RED), true);
                     return InteractionResult.PASS;
                 }
                 default -> {
@@ -115,8 +117,9 @@ public class ConjuringScepter extends Item {
     }
 
     @Override
-    public InteractionResult use(Level world, Player user, InteractionHand hand) {
-        return onUse(user, hand);
+    public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
+        ItemStack stack = user.getItemInHand(hand);
+        return Interactions.toItemResultHolder(onUse(user, hand), stack);
     }
 
     public static void clientTick(Player player) {
@@ -130,11 +133,11 @@ public class ConjuringScepter extends Item {
         BlockPos pedestal = getLinkingFrom(stack);
         if (pedestal == null) return;
 
-        ParticleOptions particle = new DustParticleOptions(0xFFFFFF, 1f);
+        ParticleOptions particle = new DustParticleOptions(net.minecraft.world.phys.Vec3.fromRGB24(0xFFFFFF).toVector3f(), 1f);
         ClientParticles.spawnWithOffsetFromBlock(particle, player.level(), pedestal, new Vec3(0.5, 1.25, 0.5), 0.15);
 
         MutableComponent linkingFrom = Component.translatable("item.conjuring_resummoned.conjuring_scepter.linking");
         MutableComponent text = Component.literal("\u00A77[\u00A73" + pedestal.getZ() + " " + pedestal.getY() + " " + pedestal.getX() + "\u00A77]");
-        player.sendOverlayMessage(linkingFrom.append(text));
+        player.displayClientMessage(linkingFrom.append(text), true);
     }
 }

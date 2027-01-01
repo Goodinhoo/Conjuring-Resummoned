@@ -1,6 +1,14 @@
 {
-    "parent":  "item/generated",
-    "textures":  {
-                     "layer0":  "conjuring_resummoned:item/grandiosa"
-                 }
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "conjuring_resummoned:item/grandiosa"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "conjuring_resummoned:is_brinsa": 1.0
+      },
+      "model": "conjuring_resummoned:item/brinsa"
+    }
+  ]
 }

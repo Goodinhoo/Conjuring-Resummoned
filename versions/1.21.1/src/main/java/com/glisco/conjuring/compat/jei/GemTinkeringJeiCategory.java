@@ -8,8 +8,8 @@ import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -19,8 +19,8 @@ public class GemTinkeringJeiCategory implements IRecipeCategory<GemTinkererRecip
 
     public static final int WIDTH = 128;
     public static final int HEIGHT = 120;
-    public static final IRecipeType<GemTinkererRecipe> TYPE =
-            IRecipeType.create(Conjuring.id("gem_tinkering"), GemTinkererRecipe.class);
+    public static final RecipeType<GemTinkererRecipe> TYPE =
+            RecipeType.create(Conjuring.MOD_ID, "gem_tinkering", GemTinkererRecipe.class);
 
     private final IDrawable icon;
 
@@ -29,7 +29,7 @@ public class GemTinkeringJeiCategory implements IRecipeCategory<GemTinkererRecip
     }
 
     @Override
-    public IRecipeType<GemTinkererRecipe> getRecipeType() {
+    public RecipeType<GemTinkererRecipe> getRecipeType() {
         return TYPE;
     }
 
@@ -59,15 +59,15 @@ public class GemTinkeringJeiCategory implements IRecipeCategory<GemTinkererRecip
         for (int i = 0; i < 5; i++) {
             var slot = builder.addInputSlot(3 + i * 22, 40).setStandardSlotBackground();
             if (i < inputs.size() && inputs.get(i) != null) {
-                slot.add(inputs.get(i));
+                slot.addIngredients(inputs.get(i));
             }
         }
 
-        builder.addOutputSlot(52, 78).setOutputSlotBackground().add(recipe.getResult());
+        builder.addOutputSlot(52, 78).setOutputSlotBackground().addItemStack(recipe.getResult());
     }
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, GemTinkererRecipe recipe, IFocusGroup focuses) {
-        builder.addRecipeArrowWidget().setPosition(53, 54);
+        builder.addRecipeArrow().setPosition(53, 54);
     }
 }

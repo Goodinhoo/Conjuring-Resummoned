@@ -21,7 +21,7 @@ public class CreateConjuringFocusCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext access) {
         dispatcher.register(literal("create_conjuring_focus")
-                .then(argument("entity_type", ResourceArgument.resource(access, Registries.ENTITY_TYPE)).suggests(SuggestionProviders.cast(SuggestionProviders.SUMMONABLE_ENTITIES))
+                .then(argument("entity_type", ResourceArgument.resource(access, Registries.ENTITY_TYPE)).suggests(SuggestionProviders.SUMMONABLE_ENTITIES)
                         .executes(context -> execute(context, false))
                         .then(argument("stabilized", BoolArgumentType.bool())
                                 .executes(context -> execute(context, BoolArgumentType.getBool(context, "stabilized"))))));

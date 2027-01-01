@@ -38,7 +38,7 @@ public final class ClientParticles {
     private static void sendParticle(Level world, ParticleOptions particle, double x, double y, double z, Vec3 vel) {
         if (world instanceof ServerLevel server) {
             ClientboundLevelParticlesPacket packet = new ClientboundLevelParticlesPacket(
-                    particle, true, false, x, y, z,
+                    particle, true, x, y, z,
                     (float) vel.x, (float) vel.y, (float) vel.z, 1.0f, 0);
             for (ServerPlayer player : server.getPlayers(p -> p.distanceToSqr(x, y, z) < 1024.0)) {
                 player.connection.send(packet);

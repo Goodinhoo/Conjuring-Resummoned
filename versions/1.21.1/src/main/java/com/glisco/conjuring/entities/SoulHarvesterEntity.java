@@ -12,12 +12,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.function.BiPredicate;
@@ -43,15 +42,15 @@ public class SoulHarvesterEntity extends SoulEntity {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
-        super.addAdditionalSaveData(output);
-        output.store("Item", ItemStack.CODEC, this.getEntityData().get(STACK));
+    protected void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.put("Item", this.getEntityData().get(STACK).saveOptional(this.registryAccess()));
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-        super.readAdditionalSaveData(input);
-        ItemStack stack = input.read("Item", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+    protected void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        ItemStack stack = tag.contains("Item") ? ItemStack.parse(this.registryAccess(), tag.get("Item")).orElse(ItemStack.EMPTY) : ItemStack.EMPTY;
         this.setItem(stack.copy());
     }
 

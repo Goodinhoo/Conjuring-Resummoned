@@ -1,12 +1,15 @@
 package com.glisco.conjuring.blocks.soulfire_forge;
 
 import com.glisco.conjuring.blocks.ConjuringBlocks;
+import com.glisco.conjuring.shim.Interactions;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -15,6 +18,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -115,6 +119,11 @@ public class SoulfireForgeBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return switch (state.getValue(FACING)) {
             case EAST -> SHAPE_E;
@@ -135,26 +144,26 @@ public class SoulfireForgeBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (itemStack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
+    protected ItemInteractionResult useItemOn(ItemStack itemStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (itemStack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
         if (itemStack.is(Items.FLINT_AND_STEEL) && !state.getValue(BURNING)) {
-            if (world.isClientSide()) return InteractionResult.SUCCESS;
+            if (world.isClientSide()) return ItemInteractionResult.SUCCESS;
 
             world.setBlock(pos, state.setValue(BURNING, true), Block.UPDATE_ALL);
-            itemStack.hurtAndBreak(1, player, hand);
+            itemStack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 
-            return InteractionResult.SUCCESS;
+            return ItemInteractionResult.CONSUME;
         }
 
-        if (world.isClientSide()) return InteractionResult.SUCCESS;
+        if (world.isClientSide()) return ItemInteractionResult.SUCCESS;
 
         MenuProvider screenHandlerFactory = state.getMenuProvider(world, pos);
         if (screenHandlerFactory != null) {
             player.openMenu(screenHandlerFactory);
         }
 
-        return InteractionResult.SUCCESS;
+        return ItemInteractionResult.CONSUME;
     }
 
     @Override
@@ -182,7 +191,7 @@ public class SoulfireForgeBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos, Direction direction) {
+    protected int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos) {
         if (!(world.getBlockEntity(pos) instanceof SoulfireForgeBlockEntity forge)) return 0;
         return Math.round(forge.getProgress() * 0.46875f);
     }

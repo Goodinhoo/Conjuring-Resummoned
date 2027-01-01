@@ -1,19 +1,27 @@
 {
-    "type":  "conjuring_resummoned:soulfire_forge",
-    "pattern":  [
-                    "sgs",
-                    "ini",
-                    "sgs"
-                ],
-    "key":  {
-                "s":  "minecraft:soul_soil",
-                "g":  "minecraft:gold_ingot",
-                "i":  "minecraft:iron_ingot",
-                "n":  "minecraft:netherite_scrap"
-            },
-    "smeltTime":  600,
-    "result":  {
-                   "id":  "conjuring_resummoned:soul_alloy",
-                   "count":  2
-               }
+    "type": "conjuring_resummoned:soulfire_forge",
+    "pattern": [
+        "sgs",
+        "ini",
+        "sgs"
+    ],
+    "key": {
+        "s": {
+            "item": "minecraft:soul_soil"
+        },
+        "g": {
+            "item": "minecraft:gold_ingot"
+        },
+        "i": {
+            "item": "minecraft:iron_ingot"
+        },
+        "n": {
+            "item": "minecraft:netherite_scrap"
+        }
+    },
+    "smeltTime": 600,
+    "result": {
+        "id": "conjuring_resummoned:soul_alloy",
+        "count": 2
+    }
 }

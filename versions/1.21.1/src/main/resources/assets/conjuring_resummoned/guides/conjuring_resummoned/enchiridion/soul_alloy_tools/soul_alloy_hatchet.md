@@ -16,8 +16,8 @@ Upon <Color id="gold">right-clicking</Color>, a destructive beam is emitted that
 <Color id="light_purple">Soul Alloy Hatchet</Color> can be refined using [Aspect Gems](conjuring_resummoned:basics/basic_gem_tinkering.md)
 in these ways:
 
-- <Color color="#007a18">≈ Haste: Improves the efficiency of felling trees with the hatchet.</Color>
+- <Color id="dark_green">≈ Haste: Improves the efficiency of felling trees with the hatchet.</Color>
 
-- <Color color="#a80f01">ღ Abundance: Rewards the killer with larger spoils when eradicating an enemy.</Color>
-- <Color color="#4d8184">λ Scope: Increases the reach of the Soul Felling ability.</Color>
-- <Color color="#123f89">ʊ Ignorance: Ignores a small amount of durability loss when using the tool. Stacks with Unbreaking.</Color>
+- <Color id="dark_red">ღ Abundance: Rewards the killer with larger spoils when eradicating an enemy.</Color>
+- <Color id="dark_aqua">λ Scope: Increases the reach of the Soul Felling ability.</Color>
+- <Color id="dark_blue">ʊ Ignorance: Ignores a small amount of durability loss when using the tool. Stacks with Unbreaking.</Color>

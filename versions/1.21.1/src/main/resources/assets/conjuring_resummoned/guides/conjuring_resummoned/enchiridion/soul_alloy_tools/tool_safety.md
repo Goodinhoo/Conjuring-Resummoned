@@ -15,5 +15,5 @@ the <Color id="gold">area-mining</Color> of a scope-augmented [Soul Alloy Pickax
 can also be quite destructive. To ensure one's property stays intact, the tools normally rest in a disabled state,
 ready to be awoken by their master.
 
-To accomplish this, it is required to press both the <Color id="gold">Shift</Color> and <Color id="gold"><KeyBind id="key.conjuring.toggle_tool_mode" /></Color>
+To accomplish this, it is required to press both the <Color id="gold">Shift</Color> and <Color id="gold">Left Alt</Color>
 (configurable) keys while holding the tool.

@@ -9,8 +9,11 @@ import com.glisco.conjuring.util.ConjuringParticleEvents;
 import com.glisco.conjuring.util.SoulfireForgeScreenHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -26,8 +29,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -90,7 +91,7 @@ public class SoulfireForgeBlockEntity extends BlockEntity implements WorldlyCont
     private boolean updateCachedRecipe() {
         if (!(level instanceof ServerLevel serverLevel)) return false;
 
-        var recipe = serverLevel.recipeAccess().getRecipeFor(
+        var recipe = serverLevel.getRecipeManager().getRecipeFor(
                 Conjuring.SOULFIRE_FORGE_RECIPE_TYPE.get(), new ContainerRecipeInput(this), serverLevel);
         if (recipe.isPresent()) {
             this.cachedRecipe = recipe.get().value();
@@ -103,19 +104,19 @@ public class SoulfireForgeBlockEntity extends BlockEntity implements WorldlyCont
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, items);
-        output.putInt("Progress", progress);
-        output.putInt("SmeltTime", smeltTime);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        ContainerHelper.saveAllItems(tag, items, registries);
+        tag.putInt("Progress", progress);
+        tag.putInt("SmeltTime", smeltTime);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
-        ContainerHelper.loadAllItems(input, items);
-        this.progress = input.getIntOr("Progress", 0);
-        this.smeltTime = input.getIntOr("SmeltTime", 0);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        ContainerHelper.loadAllItems(tag, items, registries);
+        this.progress = tag.getInt("Progress");
+        this.smeltTime = tag.getInt("SmeltTime");
     }
 
     public boolean isRunning() {
@@ -160,6 +161,11 @@ public class SoulfireForgeBlockEntity extends BlockEntity implements WorldlyCont
     @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory inv, Player player) {
         return new SoulfireForgeScreenHandler(syncId, inv, this, this);
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(this.worldPosition);
     }
 
     // Container / WorldlyContainer

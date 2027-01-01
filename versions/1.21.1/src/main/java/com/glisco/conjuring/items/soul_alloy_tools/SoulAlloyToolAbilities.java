@@ -9,7 +9,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -19,15 +18,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
@@ -36,7 +32,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.SweepAttackEvent;
 import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -67,7 +63,7 @@ public class SoulAlloyToolAbilities {
         NeoForge.EVENT_BUS.addListener(SoulAlloyToolAbilities::onLivingDamagePre);
     }
 
-    private static void onBreakBlock(BreakBlockEvent event) {
+    private static void onBreakBlock(BlockEvent.BreakEvent event) {
         if (event.isCanceled()) return;
         if (!(event.getLevel() instanceof ServerLevel server)) return;
 
@@ -100,8 +96,8 @@ public class SoulAlloyToolAbilities {
     }
 
     private static void onGetEnchantmentLevel(GetEnchantmentLevelEvent event) {
-        ItemInstance instance = event.getStack();
-        if (!(instance instanceof ItemStack stack)) return;
+        ItemStack stack = event.getStack();
+        if (stack.isEmpty()) return;
 
         Item item = stack.getItem();
         if (!(item instanceof SoulAlloyTool)) return;
@@ -244,7 +240,7 @@ public class SoulAlloyToolAbilities {
         int maxEntities = Conjuring.CONFIG.tools_config.sword_scope_max_entities();
         for (int i = 0; i < maxEntities && i < entities.size(); i++) {
             LivingEntity target = entities.get(i);
-            target.hurtServer(server, new CopycatPlayerDamageSource(player), mainPreArmor * Conjuring.CONFIG.tools_config.sword_scope_damage_multiplier() * scopeLevel);
+            target.hurt(new CopycatPlayerDamageSource(player), mainPreArmor * Conjuring.CONFIG.tools_config.sword_scope_damage_multiplier() * scopeLevel);
             stack.hurtAndBreak(4 * scopeLevel, player, EquipmentSlot.MAINHAND);
 
             if (!server.isClientSide()) {

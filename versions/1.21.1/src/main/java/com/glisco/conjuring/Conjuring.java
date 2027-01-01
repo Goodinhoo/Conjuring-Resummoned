@@ -15,26 +15,27 @@ import com.glisco.conjuring.items.soul_alloy_tools.BlockCrawler;
 import com.glisco.conjuring.items.soul_alloy_tools.ChangeToolModePacket;
 import com.glisco.conjuring.items.soul_alloy_tools.SoulAlloyToolAbilities;
 import com.glisco.conjuring.util.*;
-import net.minecraft.advancements.criterion.DataComponentMatchers;
-import net.minecraft.advancements.criterion.EnchantmentPredicate;
-import net.minecraft.advancements.criterion.ItemPredicate;
-import net.minecraft.advancements.criterion.MinMaxBounds;
+import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.critereon.EnchantmentPredicate;
+import net.minecraft.advancements.critereon.ItemEnchantmentsPredicate;
+import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.critereon.ItemSubPredicates;
+import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.predicates.DataComponentPredicates;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
-import net.minecraft.core.component.predicates.EnchantmentsPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.flag.FeatureFlags;
@@ -57,8 +58,6 @@ import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.advancements.CriterionTrigger;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
@@ -67,8 +66,8 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -134,22 +133,23 @@ public class Conjuring {
     public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, MOD_ID);
 
     public static final DeferredHolder<MenuType<?>, MenuType<ConjurerScreenHandler>> CONJURER_MENU_TYPE =
-            MENU_TYPES.register("conjurer", () -> new MenuType<>(ConjurerScreenHandler::new, FeatureFlags.VANILLA_SET));
+            MENU_TYPES.register("conjurer", () -> IMenuTypeExtension.create(
+                    (syncId, playerInventory, buffer) -> new ConjurerScreenHandler(syncId, playerInventory, buffer)));
     public static final DeferredHolder<MenuType<?>, MenuType<SoulfireForgeScreenHandler>> SOULFIRE_FORGE_MENU_TYPE =
-            MENU_TYPES.register("soulfire_forge", () -> new MenuType<>(SoulfireForgeScreenHandler::new, FeatureFlags.VANILLA_SET));
+            MENU_TYPES.register("soulfire_forge", () -> IMenuTypeExtension.create(
+                    (syncId, playerInventory, buffer) -> new SoulfireForgeScreenHandler(syncId, playerInventory, buffer)));
 
-    public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(MOD_ID);
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, MOD_ID);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<SoulProjectileEntity>> SOUL_PROJECTILE =
-            ENTITIES.registerEntityType("soul_projectile", SoulProjectileEntity::new, MobCategory.MISC, builder -> builder.sized(0.25f, 0.25f));
-    public static final DeferredHolder<EntityType<?>, EntityType<SoulDiggerEntity>> SOUL_DIGGER =
-            ENTITIES.registerEntityType("soul_digger", SoulDiggerEntity::new, MobCategory.MISC, builder -> builder.sized(0.25f, 0.25f));
-    public static final DeferredHolder<EntityType<?>, EntityType<SoulHarvesterEntity>> SOUL_HARVESTER =
-            ENTITIES.registerEntityType("soul_harvester", SoulHarvesterEntity::new, MobCategory.MISC, builder -> builder.sized(0.25f, 0.25f));
-    public static final DeferredHolder<EntityType<?>, EntityType<SoulFellerEntity>> SOUL_FELLER =
-            ENTITIES.registerEntityType("soul_feller", SoulFellerEntity::new, MobCategory.MISC, builder -> builder.sized(0.25f, 0.25f));
-    public static final DeferredHolder<EntityType<?>, EntityType<SoulMagnetEntity>> SOUL_MAGNET =
-            ENTITIES.registerEntityType("soul_magnet", SoulMagnetEntity::new, MobCategory.MISC, builder -> builder.sized(0.25f, 0.25f));
+    private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> registerEntity(String name, EntityType.EntityFactory<T> factory) {
+        return ENTITIES.register(name, () -> EntityType.Builder.of(factory, MobCategory.MISC).sized(0.25f, 0.25f).build(id(name).toString()));
+    }
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SoulProjectileEntity>> SOUL_PROJECTILE = registerEntity("soul_projectile", SoulProjectileEntity::new);
+    public static final DeferredHolder<EntityType<?>, EntityType<SoulDiggerEntity>> SOUL_DIGGER = registerEntity("soul_digger", SoulDiggerEntity::new);
+    public static final DeferredHolder<EntityType<?>, EntityType<SoulHarvesterEntity>> SOUL_HARVESTER = registerEntity("soul_harvester", SoulHarvesterEntity::new);
+    public static final DeferredHolder<EntityType<?>, EntityType<SoulFellerEntity>> SOUL_FELLER = registerEntity("soul_feller", SoulFellerEntity::new);
+    public static final DeferredHolder<EntityType<?>, EntityType<SoulMagnetEntity>> SOUL_MAGNET = registerEntity("soul_magnet", SoulMagnetEntity::new);
 
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, MOD_ID);
     public static final DeferredHolder<SoundEvent, SoundEvent> WEEE =
@@ -167,19 +167,19 @@ public class Conjuring {
     public static final DeferredHolder<RecipeType<?>, RecipeType<SoulfireForgeRecipe>> SOULFIRE_FORGE_RECIPE_TYPE =
             RECIPE_TYPES.register("soulfire_forge", () -> RecipeType.simple(id("soulfire_forge")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SoulfireForgeRecipe>> SOULFIRE_FORGE_RECIPE_SERIALIZER =
-            RECIPE_SERIALIZERS.register("soulfire_forge", () -> new RecipeSerializer<>(SoulfireForgeRecipeSerializer.MAP_CODEC, SoulfireForgeRecipeSerializer.STREAM_CODEC));
+            RECIPE_SERIALIZERS.register("soulfire_forge", SoulfireForgeRecipeSerializer::new);
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<SoulWeaverRecipe>> SOUL_WEAVER_RECIPE_TYPE =
             RECIPE_TYPES.register("soul_weaving", () -> RecipeType.simple(id("soul_weaving")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SoulWeaverRecipe>> SOUL_WEAVER_RECIPE_SERIALIZER =
-            RECIPE_SERIALIZERS.register("soul_weaving", () -> new RecipeSerializer<>(SoulWeaverRecipeSerializer.MAP_CODEC, SoulWeaverRecipeSerializer.STREAM_CODEC));
+            RECIPE_SERIALIZERS.register("soul_weaving", SoulWeaverRecipeSerializer::new);
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<GemTinkererRecipe>> GEM_TINKERER_RECIPE_TYPE =
             RECIPE_TYPES.register("gem_tinkering", () -> RecipeType.simple(id("gem_tinkering")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<GemTinkererRecipe>> GEM_TINKERER_RECIPE_SERIALIZER =
-            RECIPE_SERIALIZERS.register("gem_tinkering", () -> new RecipeSerializer<>(GemTinkererRecipeSerializer.MAP_CODEC, GemTinkererRecipeSerializer.STREAM_CODEC));
+            RECIPE_SERIALIZERS.register("gem_tinkering", GemTinkererRecipeSerializer::new);
 
-    private static final Identifier SPAWNER_LOOT_TABLE = Identifier.withDefaultNamespace("blocks/spawner");
+    private static final ResourceLocation SPAWNER_LOOT_TABLE = ResourceLocation.withDefaultNamespace("blocks/spawner");
 
     public Conjuring(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.COMMON, ConjuringConfig.SPEC);
@@ -201,23 +201,15 @@ public class Conjuring {
         NeoForge.EVENT_BUS.addListener(Conjuring::onServerTick);
         NeoForge.EVENT_BUS.addListener(Conjuring::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(Conjuring::onLootTableLoad);
-        NeoForge.EVENT_BUS.addListener(Conjuring::onDatapackSync);
 
         SoulAlloyToolAbilities.registerCommonEvents();
         ConjuringParticleEvents.register();
 
         // GuideME's static guide builder builds client-only scene extensions, so guides can only be
         // registered on the client. The guide ID is still resolved through GuideME's proxy on use.
-        if (FMLEnvironment.getDist() == Dist.CLIENT) {
+        if (FMLEnvironment.dist == Dist.CLIENT) {
             ConjuringGuides.register();
         }
-    }
-
-    private static void onDatapackSync(OnDatapackSyncEvent event) {
-        event.sendRecipes(
-                SOULFIRE_FORGE_RECIPE_TYPE.get(),
-                SOUL_WEAVER_RECIPE_TYPE.get(),
-                GEM_TINKERER_RECIPE_TYPE.get());
     }
 
     private static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
@@ -276,12 +268,10 @@ public class Conjuring {
 
             if (CONFIG.conjurer_config.respectSilkTouch()) {
                 Holder<Enchantment> silkTouch = event.getRegistries().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
-                ItemPredicate.Builder predicate = ItemPredicate.Builder.item().withComponents(
-                        DataComponentMatchers.Builder.components()
-                                .partial(DataComponentPredicates.ENCHANTMENTS,
-                                        EnchantmentsPredicate.enchantments(List.of(
-                                                new EnchantmentPredicate(silkTouch, MinMaxBounds.Ints.atLeast(1)))))
-                                .build());
+                ItemPredicate.Builder predicate = ItemPredicate.Builder.item().withSubPredicate(
+                        ItemSubPredicates.ENCHANTMENTS,
+                        ItemEnchantmentsPredicate.enchantments(List.of(
+                                new EnchantmentPredicate(silkTouch, MinMaxBounds.Ints.atLeast(1)))));
                 entry.when(InvertedLootItemCondition.invert(MatchTool.toolMatches(predicate)));
             }
 
@@ -296,7 +286,7 @@ public class Conjuring {
     }
 
     private static void injectChestLoot(LootTableLoadEvent event, ResourceKey<LootTable> tableKey, float chance) {
-        if (!event.getName().equals(tableKey.identifier())) return;
+        if (!event.getName().equals(tableKey.location())) return;
 
         event.getTable().addPool(LootPool.lootPool()
                 .add(LootItem.lootTableItem(ConjuringItems.CONJURATION_ESSENCE.get()))
@@ -304,8 +294,8 @@ public class Conjuring {
                 .build());
     }
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 
     public static ResourceKey<DamageType> damageTypeKey(String path) {

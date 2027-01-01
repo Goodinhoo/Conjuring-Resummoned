@@ -1,18 +1,26 @@
 {
-    "type":  "minecraft:crafting_shaped",
-    "pattern":  [
-                    "#O#",
-                    "#S#",
-                    "PPP"
-                ],
-    "key":  {
-                "#":  "minecraft:blackstone",
-                "O":  "minecraft:obsidian",
-                "S":  "minecraft:soul_soil",
-                "P":  "minecraft:polished_blackstone_bricks"
-            },
-    "result":  {
-                   "id":  "conjuring_resummoned:soulfire_forge",
-                   "count":  1
-               }
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#O#",
+        "#S#",
+        "PPP"
+    ],
+    "key": {
+        "#": {
+            "item": "minecraft:blackstone"
+        },
+        "O": {
+            "item": "minecraft:obsidian"
+        },
+        "S": {
+            "item": "minecraft:soul_soil"
+        },
+        "P": {
+            "item": "minecraft:polished_blackstone_bricks"
+        }
+    },
+    "result": {
+        "id": "conjuring_resummoned:soulfire_forge",
+        "count": 1
+    }
 }

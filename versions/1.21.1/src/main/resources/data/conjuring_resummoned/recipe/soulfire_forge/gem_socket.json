@@ -1,18 +1,24 @@
 {
-    "type":  "conjuring_resummoned:soulfire_forge",
-    "pattern":  [
-                    "   ",
-                    "nln",
-                    " s "
-                ],
-    "key":  {
-                "s":  "conjuring_resummoned:soul_alloy",
-                "l":  "conjuring_resummoned:lesser_conjuration_essence",
-                "n":  "minecraft:nether_brick"
-            },
-    "smeltTime":  100,
-    "result":  {
-                   "id":  "conjuring_resummoned:gem_socket",
-                   "count":  1
-               }
+    "type": "conjuring_resummoned:soulfire_forge",
+    "pattern": [
+        "   ",
+        "nln",
+        " s "
+    ],
+    "key": {
+        "s": {
+            "item": "conjuring_resummoned:soul_alloy"
+        },
+        "l": {
+            "item": "conjuring_resummoned:lesser_conjuration_essence"
+        },
+        "n": {
+            "item": "minecraft:nether_brick"
+        }
+    },
+    "smeltTime": 100,
+    "result": {
+        "id": "conjuring_resummoned:gem_socket",
+        "count": 1
+    }
 }

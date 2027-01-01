@@ -1,15 +1,19 @@
 {
-    "type":  "minecraft:crafting_shaped",
-    "pattern":  [
-                    "l",
-                    "s"
-                ],
-    "key":  {
-                "l":  "conjuring_resummoned:ignorance_gem",
-                "s":  "conjuring_resummoned:gem_socket"
-            },
-    "result":  {
-                   "id":  "conjuring_resummoned:ignorance_charm",
-                   "count":  1
-               }
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "l",
+        "s"
+    ],
+    "key": {
+        "l": {
+            "item": "conjuring_resummoned:ignorance_gem"
+        },
+        "s": {
+            "item": "conjuring_resummoned:gem_socket"
+        }
+    },
+    "result": {
+        "id": "conjuring_resummoned:ignorance_charm",
+        "count": 1
+    }
 }

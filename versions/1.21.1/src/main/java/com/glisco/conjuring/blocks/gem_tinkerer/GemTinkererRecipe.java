@@ -5,15 +5,14 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -23,13 +22,11 @@ import java.util.List;
 
 public class GemTinkererRecipe implements Recipe<RecipeInput> {
 
-    private static final RecipeBookCategory BOOK_CATEGORY = new RecipeBookCategory();
-
     private final List<Ingredient> inputs;
-    private final ItemStackTemplate result;
+    private final ItemStack result;
 
     public static final MapCodec<GemTinkererRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            ItemStackTemplate.CODEC.fieldOf("result").forGetter(r -> r.result),
+            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(r -> r.result),
             Codec.lazyInitialized(() -> Ingredient.CODEC.listOf()).validate(ingredients -> {
                 if (ingredients.size() <= 5) {
                     return DataResult.success(ingredients);
@@ -53,12 +50,12 @@ public class GemTinkererRecipe implements Recipe<RecipeInput> {
     }
 
     @Override
-    public String group() {
+    public String getGroup() {
         return "";
     }
 
-    public GemTinkererRecipe(ItemStackTemplate result, List<Ingredient> inputs) {
-        this.result = result;
+    public GemTinkererRecipe(ItemStack result, List<Ingredient> inputs) {
+        this.result = result.copy();
         this.inputs = inputs;
     }
 
@@ -68,22 +65,22 @@ public class GemTinkererRecipe implements Recipe<RecipeInput> {
     }
 
     @Override
-    public ItemStack assemble(RecipeInput input) {
+    public ItemStack assemble(RecipeInput input, HolderLookup.Provider registries) {
         return ItemStack.EMPTY;
     }
 
     @Override
-    public PlacementInfo placementInfo() {
-        return PlacementInfo.NOT_PLACEABLE;
+    public boolean canCraftInDimensions(int width, int height) {
+        return true;
     }
 
     @Override
-    public RecipeBookCategory recipeBookCategory() {
-        return BOOK_CATEGORY;
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
+        return result.copy();
     }
 
     public ItemStack getResult() {
-        return result.create();
+        return result.copy();
     }
 
     public List<Ingredient> getInputs() {
@@ -91,12 +88,19 @@ public class GemTinkererRecipe implements Recipe<RecipeInput> {
     }
 
     @Override
-    public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
+    public NonNullList<Ingredient> getIngredients() {
+        NonNullList<Ingredient> list = NonNullList.create();
+        list.addAll(inputs);
+        return list;
+    }
+
+    @Override
+    public RecipeSerializer<?> getSerializer() {
         return Conjuring.GEM_TINKERER_RECIPE_SERIALIZER.get();
     }
 
     @Override
-    public RecipeType<? extends Recipe<RecipeInput>> getType() {
+    public RecipeType<?> getType() {
         return Conjuring.GEM_TINKERER_RECIPE_TYPE.get();
     }
 

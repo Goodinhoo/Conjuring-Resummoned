@@ -1,17 +1,23 @@
 {
-    "type":  "minecraft:crafting_shaped",
-    "pattern":  [
-                    "aaa",
-                    "bgb",
-                    "bgb"
-                ],
-    "key":  {
-                "b":  "minecraft:polished_blackstone",
-                "g":  "minecraft:gilded_blackstone",
-                "a":  "conjuring_resummoned:soul_alloy"
-            },
-    "result":  {
-                   "id":  "conjuring_resummoned:soul_weaver",
-                   "count":  1
-               }
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "aaa",
+        "bgb",
+        "bgb"
+    ],
+    "key": {
+        "b": {
+            "item": "minecraft:polished_blackstone"
+        },
+        "g": {
+            "item": "minecraft:gilded_blackstone"
+        },
+        "a": {
+            "item": "conjuring_resummoned:soul_alloy"
+        }
+    },
+    "result": {
+        "id": "conjuring_resummoned:soul_weaver",
+        "count": 1
+    }
 }

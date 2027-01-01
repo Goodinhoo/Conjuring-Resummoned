@@ -138,5 +138,10 @@
   "jade.conjuring_resummoned.status.unlit": "Apagado",
   "jade.conjuring_resummoned.status.cooldown": "Em Recarga",
   "jade.conjuring_resummoned.progress": "Progresso: %s%%",
-  "jade.conjuring_resummoned.pedestals": "Pedestais: %s"
+  "jade.conjuring_resummoned.pedestals": "Pedestais: %s",
+
+  "jei.conjuring_resummoned.soul_weaving.pedestals_caption": "Cantos: Pedestais",
+  "jei.conjuring_resummoned.soul_weaving.weaver_hint": "Coloque o item a ser transformado aqui",
+  "jei.conjuring_resummoned.soul_weaving.transfer_tag": "Seus componentes (como encantamentos) são mantidos",
+  "jei.conjuring_resummoned.soul_weaving.essence_hint": "Colocada no mesmo bloco que o item"
 }

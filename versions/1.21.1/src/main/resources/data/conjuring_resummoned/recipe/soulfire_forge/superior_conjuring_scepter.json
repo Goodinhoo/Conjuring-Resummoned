@@ -1,18 +1,24 @@
 {
-    "type":  "conjuring_resummoned:soulfire_forge",
-    "pattern":  [
-                    "  n",
-                    " s ",
-                    "q  "
-                ],
-    "key":  {
-                "s":  "conjuring_resummoned:soul_rod",
-                "q":  "minecraft:quartz",
-                "n":  "minecraft:nether_star"
-            },
-    "smeltTime":  12000,
-    "result":  {
-                   "id":  "conjuring_resummoned:superior_conjuring_scepter",
-                   "count":  1
-               }
+    "type": "conjuring_resummoned:soulfire_forge",
+    "pattern": [
+        "  n",
+        " s ",
+        "q  "
+    ],
+    "key": {
+        "s": {
+            "item": "conjuring_resummoned:soul_rod"
+        },
+        "q": {
+            "item": "minecraft:quartz"
+        },
+        "n": {
+            "item": "minecraft:nether_star"
+        }
+    },
+    "smeltTime": 12000,
+    "result": {
+        "id": "conjuring_resummoned:superior_conjuring_scepter",
+        "count": 1
+    }
 }

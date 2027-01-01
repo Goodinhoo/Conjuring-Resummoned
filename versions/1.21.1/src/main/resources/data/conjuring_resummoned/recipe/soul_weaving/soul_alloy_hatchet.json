@@ -1,15 +1,25 @@
 {
-    "type":  "conjuring_resummoned:soul_weaving",
-    "inputs":  [
-                   "minecraft:netherite_axe",
-                   "conjuring_resummoned:soul_slice",
-                   "conjuring_resummoned:soul_alloy",
-                   "conjuring_resummoned:soul_alloy",
-                   "conjuring_resummoned:soul_alloy"
-               ],
-    "result":  {
-                   "id":  "conjuring_resummoned:soul_alloy_hatchet",
-                   "count":  1
-               },
-    "transferTag":  true
+    "type": "conjuring_resummoned:soul_weaving",
+    "inputs": [
+        {
+            "item": "minecraft:netherite_axe"
+        },
+        {
+            "item": "conjuring_resummoned:soul_slice"
+        },
+        {
+            "item": "conjuring_resummoned:soul_alloy"
+        },
+        {
+            "item": "conjuring_resummoned:soul_alloy"
+        },
+        {
+            "item": "conjuring_resummoned:soul_alloy"
+        }
+    ],
+    "result": {
+        "id": "conjuring_resummoned:soul_alloy_hatchet",
+        "count": 1
+    },
+    "transferTag": true
 }

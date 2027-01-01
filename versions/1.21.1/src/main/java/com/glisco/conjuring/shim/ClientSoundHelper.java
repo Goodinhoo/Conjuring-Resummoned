@@ -1,6 +1,6 @@
 package com.glisco.conjuring.shim;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.neoforged.fml.loading.FMLEnvironment;
 
@@ -11,8 +11,8 @@ import net.neoforged.fml.loading.FMLEnvironment;
 public final class ClientSoundHelper {
     private ClientSoundHelper() {}
 
-    public static void stopSound(Identifier sound, SoundSource source) {
-        if (!FMLEnvironment.getDist().isClient()) return;
+    public static void stopSound(ResourceLocation sound, SoundSource source) {
+        if (!FMLEnvironment.dist.isClient()) return;
         try {
             ClientSoundImpl.stopSound(sound, source);
         } catch (Exception ignored) {

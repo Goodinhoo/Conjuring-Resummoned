@@ -9,7 +9,7 @@ import guideme.compiler.tags.RecipeTypeMappingSupplier;
 import guideme.document.block.LytParagraph;
 import guideme.document.block.LytSlotGrid;
 import guideme.document.block.recipes.LytStandardRecipeBox;
-import net.minecraft.world.item.ItemStackTemplate;
+import guideme.document.flow.LytFlowText;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
@@ -44,8 +44,8 @@ public class ConjuringRecipeTypeMappings implements RecipeTypeMappingSupplier {
                 .icon(ConjuringItems.SOULFIRE_FORGE.get())
                 .title("Soulfire Forge")
                 .input(grid)
-                .output(ItemStackTemplate.fromNonEmptyStack(recipe.getResult()))
-                .addBottom(LytParagraph.of((recipe.getSmeltTime() / 20) + "s"))
+                .output(recipe.getResult())
+                .addBottom(paragraph((recipe.getSmeltTime() / 20) + "s"))
                 .build(holder);
     }
 
@@ -57,8 +57,8 @@ public class ConjuringRecipeTypeMappings implements RecipeTypeMappingSupplier {
                 .icon(ConjuringItems.SOUL_WEAVER.get())
                 .title("Soul Weaving")
                 .input(grid)
-                .output(ItemStackTemplate.fromNonEmptyStack(recipe.getResult()))
-                .addBottom(LytParagraph.of("Requires Conjuration Essence"))
+                .output(recipe.getResult())
+                .addBottom(paragraph("Requires Conjuration Essence"))
                 .build(holder);
     }
 
@@ -70,8 +70,14 @@ public class ConjuringRecipeTypeMappings implements RecipeTypeMappingSupplier {
                 .icon(ConjuringItems.GEM_TINKERER.get())
                 .title("Gem Tinkering")
                 .input(grid)
-                .output(ItemStackTemplate.fromNonEmptyStack(recipe.getResult()))
+                .output(recipe.getResult())
                 .build(holder);
+    }
+
+    private static LytParagraph paragraph(String text) {
+        var paragraph = new LytParagraph();
+        paragraph.append(LytFlowText.of(text));
+        return paragraph;
     }
 
     /**

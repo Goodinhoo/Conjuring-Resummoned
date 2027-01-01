@@ -1,17 +1,21 @@
 {
-    "type":  "conjuring_resummoned:soulfire_forge",
-    "pattern":  [
-                    " b ",
-                    " e ",
-                    " b "
-                ],
-    "key":  {
-                "b":  "minecraft:blaze_rod",
-                "e":  "conjuring_resummoned:conjuration_essence"
-            },
-    "smeltTime":  300,
-    "result":  {
-                   "id":  "conjuring_resummoned:soul_rod",
-                   "count":  1
-               }
+    "type": "conjuring_resummoned:soulfire_forge",
+    "pattern": [
+        " b ",
+        " e ",
+        " b "
+    ],
+    "key": {
+        "b": {
+            "item": "minecraft:blaze_rod"
+        },
+        "e": {
+            "item": "conjuring_resummoned:conjuration_essence"
+        }
+    },
+    "smeltTime": 300,
+    "result": {
+        "id": "conjuring_resummoned:soul_rod",
+        "count": 1
+    }
 }

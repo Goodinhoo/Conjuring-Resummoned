@@ -12,37 +12,37 @@ import com.glisco.conjuring.items.soul_alloy_tools.ChangeToolModePacket;
 import com.glisco.conjuring.items.soul_alloy_tools.SoulAlloyTool;
 import com.glisco.conjuring.items.soul_alloy_tools.SoulAlloyToolAbilities;
 import com.glisco.conjuring.shim.Data;
-import com.mojang.serialization.MapCodec;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.ShapeRenderer;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.ARGB;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
-import net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import org.jspecify.annotations.Nullable;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
@@ -51,7 +51,7 @@ import java.util.List;
 @EventBusSubscriber(modid = Conjuring.MOD_ID, value = Dist.CLIENT)
 public final class ConjuringClient {
 
-    public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(Conjuring.id("main"));
+    public static final String KEY_CATEGORY = "key.category.conjuring_resummoned.main";
     public static @Nullable KeyMapping TOGGLE_TOOL_MODE;
 
     private ConjuringClient() {}
@@ -72,10 +72,17 @@ public final class ConjuringClient {
     }
 
     @SubscribeEvent
-    public static void registerConditionalProperties(RegisterConditionalItemModelPropertyEvent event) {
-        event.register(Conjuring.id("has_soul"), HasSoulProperty.MAP_CODEC);
-        event.register(Conjuring.id("is_sandwich"), IsSandwichProperty.MAP_CODEC);
-        event.register(Conjuring.id("is_brinsa"), IsBrinsaProperty.MAP_CODEC);
+    public static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            ItemProperties.register(ConjuringItems.CONJURING_FOCUS.get(), Conjuring.id("has_soul"),
+                    (stack, level, entity, seed) -> Data.has(stack, "Entity") ? 1.0F : 0.0F);
+            ItemProperties.register(ConjuringItems.STABILIZED_CONJURING_FOCUS.get(), Conjuring.id("has_soul"),
+                    (stack, level, entity, seed) -> Data.has(stack, "Entity") ? 1.0F : 0.0F);
+            ItemProperties.register(ConjuringItems.ENCHIRIDION.get(), Conjuring.id("is_sandwich"),
+                    (stack, level, entity, seed) -> Data.getBoolean(stack, "Sandwich") ? 1.0F : 0.0F);
+            ItemProperties.register(ConjuringItems.PIZZA.get(), Conjuring.id("is_brinsa"),
+                    (stack, level, entity, seed) -> Data.has(stack, "Brinsa") ? 1.0F : 0.0F);
+        });
     }
 
     @SubscribeEvent
@@ -86,8 +93,7 @@ public final class ConjuringClient {
 
     @SubscribeEvent
     public static void registerKeys(RegisterKeyMappingsEvent event) {
-        event.registerCategory(CATEGORY);
-        KeyMapping mapping = new KeyMapping("key.conjuring.toggle_tool_mode", GLFW.GLFW_KEY_LEFT_ALT, CATEGORY);
+        KeyMapping mapping = new KeyMapping("key.conjuring.toggle_tool_mode", GLFW.GLFW_KEY_LEFT_ALT, KEY_CATEGORY);
         TOGGLE_TOOL_MODE = mapping;
         event.register(mapping);
     }
@@ -102,7 +108,7 @@ public final class ConjuringClient {
         KeyMapping mapping = TOGGLE_TOOL_MODE;
         if (mapping == null) return;
         while (mapping.consumeClick()) {
-            ClientPacketDistributor.sendToServer(ChangeToolModePacket.create());
+            PacketDistributor.sendToServer(ChangeToolModePacket.create());
         }
     }
 
@@ -125,89 +131,43 @@ public final class ConjuringClient {
 
             int x = graphics.guiWidth() / 2 - 8;
             int y = graphics.guiHeight() / 2 - 7 + 16;
-            graphics.blitSprite(RenderPipelines.CROSSHAIR,
-                    Identifier.withDefaultNamespace("hud/crosshair_attack_indicator_full"), x, y, 16, 16);
+            graphics.blitSprite(ResourceLocation.withDefaultNamespace("hud/crosshair_attack_indicator_full"), x, y, 16, 16);
         });
     }
 
     @SubscribeEvent
-    public static void onExtractBlockOutline(ExtractBlockOutlineRenderStateEvent event) {
+    public static void onRenderBlockHighlight(RenderHighlightEvent.Block event) {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null) return;
         if (!SoulAlloyToolAbilities.canAoeDig(client.player)) return;
         if (!(client.player.getMainHandItem().getItem() instanceof SoulAlloyTool tool)) return;
+        Level level = client.level;
+        if (level == null) return;
 
-        BlockState targetedState = event.getBlockState();
         List<OutlineTarget> outlines = new ArrayList<>();
         for (BlockPos pos : SoulAlloyToolAbilities.getBlocksToDig(client.player, tool.getAoeToolOverridePredicate())) {
-            BlockState blockState = event.getLevel().getBlockState(pos);
+            BlockState blockState = level.getBlockState(pos);
             if (!blockState.isAir()) {
-                VoxelShape shape = blockState.getShape(event.getLevel(), pos, event.getCollisionContext());
+                VoxelShape shape = blockState.getShape(level, pos, CollisionContext.of(client.player));
                 outlines.add(new OutlineTarget(pos.immutable(), shape));
             }
         }
 
         if (outlines.isEmpty()) return;
 
-        event.addCustomRenderer((renderState, bufferSource, poseStack, translucentPass, levelRenderState) -> {
-            if (!translucentPass) {
-                Vec3 cameraPos = levelRenderState.cameraRenderState.pos;
-                float lineWidth = Minecraft.getInstance().gameRenderer.getGameRenderState().windowRenderState.appropriateLineWidth;
-                var buffer = bufferSource.getBuffer(RenderTypes.lines());
-                int color = ARGB.colorFromFloat(0.4F, 0.0F, 0.0F, 0.0F);
-                for (OutlineTarget outline : outlines) {
-                    BlockPos pos = outline.pos();
-                    ShapeRenderer.renderShape(poseStack, buffer, outline.shape(),
-                            pos.getX() - cameraPos.x, pos.getY() - cameraPos.y, pos.getZ() - cameraPos.z,
-                            color, lineWidth);
-                }
-                bufferSource.endLastBatch();
+        Vec3 cameraPos = event.getCamera().getPosition();
+        PoseStack poseStack = event.getPoseStack();
+        VertexConsumer consumer = event.getMultiBufferSource().getBuffer(RenderType.lines());
+        for (OutlineTarget outline : outlines) {
+            BlockPos pos = outline.pos();
+            for (AABB box : outline.shape().toAabbs()) {
+                LevelRenderer.renderLineBox(poseStack, consumer,
+                        box.minX + pos.getX() - cameraPos.x, box.minY + pos.getY() - cameraPos.y, box.minZ + pos.getZ() - cameraPos.z,
+                        box.maxX + pos.getX() - cameraPos.x, box.maxY + pos.getY() - cameraPos.y, box.maxZ + pos.getZ() - cameraPos.z,
+                        0.0F, 0.0F, 0.0F, 0.4F);
             }
-            return false;
-        });
+        }
     }
 
     private record OutlineTarget(BlockPos pos, VoxelShape shape) {}
-
-    public record HasSoulProperty() implements ConditionalItemModelProperty {
-        public static final MapCodec<HasSoulProperty> MAP_CODEC = MapCodec.unit(new HasSoulProperty());
-
-        @Override
-        public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext displayContext) {
-            return Data.has(stack, "Entity");
-        }
-
-        @Override
-        public MapCodec<HasSoulProperty> type() {
-            return MAP_CODEC;
-        }
-    }
-
-    public record IsSandwichProperty() implements ConditionalItemModelProperty {
-        public static final MapCodec<IsSandwichProperty> MAP_CODEC = MapCodec.unit(new IsSandwichProperty());
-
-        @Override
-        public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext displayContext) {
-            return Data.getBoolean(stack, "Sandwich");
-        }
-
-        @Override
-        public MapCodec<IsSandwichProperty> type() {
-            return MAP_CODEC;
-        }
-    }
-
-    public record IsBrinsaProperty() implements ConditionalItemModelProperty {
-        public static final MapCodec<IsBrinsaProperty> MAP_CODEC = MapCodec.unit(new IsBrinsaProperty());
-
-        @Override
-        public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext displayContext) {
-            return Data.has(stack, "Brinsa");
-        }
-
-        @Override
-        public MapCodec<IsBrinsaProperty> type() {
-            return MAP_CODEC;
-        }
-    }
 }

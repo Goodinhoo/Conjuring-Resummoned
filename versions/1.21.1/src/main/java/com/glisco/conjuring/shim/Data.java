@@ -32,7 +32,7 @@ public final class Data {
 
     public static void updateCompound(ItemStack stack, String key, Consumer<CompoundTag> action) {
         update(stack, tag -> {
-            CompoundTag child = tag.getCompoundOrEmpty(key);
+            CompoundTag child = tag.getCompound(key);
             action.accept(child);
             if (child.isEmpty()) tag.remove(key);
             else tag.put(key, child);
@@ -44,15 +44,16 @@ public final class Data {
     }
 
     public static boolean getBoolean(ItemStack stack, String key) {
-        return get(stack).getBooleanOr(key, false);
+        return get(stack).getBoolean(key);
     }
 
     public static int getInt(ItemStack stack, String key, int def) {
-        return get(stack).getIntOr(key, def);
+        CompoundTag tag = get(stack);
+        return tag.contains(key) ? tag.getInt(key) : def;
     }
 
     public static CompoundTag getCompound(ItemStack stack, String key) {
-        return get(stack).getCompoundOrEmpty(key);
+        return get(stack).getCompound(key);
     }
 
     public static void setUuid(ItemStack stack, String key, java.util.UUID uuid) {
@@ -65,8 +66,8 @@ public final class Data {
     }
 
     public static java.util.UUID getUuid(ItemStack stack, String key) {
-        int[] data = get(stack).getIntArray(key).orElse(null);
-        if (data == null || data.length != 4) return null;
+        int[] data = get(stack).getIntArray(key);
+        if (data.length != 4) return null;
         long msb = ((long) data[0] << 32) | (data[1] & 0xFFFFFFFFL);
         long lsb = ((long) data[2] << 32) | (data[3] & 0xFFFFFFFFL);
         return new java.util.UUID(msb, lsb);

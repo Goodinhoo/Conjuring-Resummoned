@@ -5,14 +5,14 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.List;
 import java.util.Map;
 
 public record SoulfireForgeRecipeModel(Map<Character, Ingredient> key, List<String> pattern, int smeltTime,
-                                       ItemStackTemplate result) {
+                                       ItemStack result) {
 
     private static final Codec<Character> SYMBOL_CODEC = Codec.STRING.comapFlatMap(symbol -> {
         if (symbol.length() != 1) {
@@ -40,6 +40,6 @@ public record SoulfireForgeRecipeModel(Map<Character, Ingredient> key, List<Stri
             ExtraCodecs.strictUnboundedMap(SYMBOL_CODEC, Ingredient.CODEC).fieldOf("key").forGetter(SoulfireForgeRecipeModel::key),
             PATTERN_CODEC.fieldOf("pattern").forGetter(SoulfireForgeRecipeModel::pattern),
             Codec.INT.fieldOf("smeltTime").forGetter(SoulfireForgeRecipeModel::smeltTime),
-            ItemStackTemplate.CODEC.fieldOf("result").forGetter(SoulfireForgeRecipeModel::result)
+            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(SoulfireForgeRecipeModel::result)
     ).apply(instance, SoulfireForgeRecipeModel::new));
 }

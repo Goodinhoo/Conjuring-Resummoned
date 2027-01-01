@@ -25,11 +25,11 @@ of course a very useful setup even in its basic state, many improvements can be 
 
 The different charm aspects will influence a <Color id="light_purple">Conjurer</Color> in the following ways:
 
-- <Color color="#007a18">≈ Haste: Decreases the time between each summoning cycle</Color>
-- <Color color="#a80f01">ღ Abundance: Increases the amount of creatures conjured per cycle</Color>
-- <Color color="#4d8184">λ Scope: Increases the range in which the Conjurer will sense a player's presence</Color>
+- <Color id="dark_green">≈ Haste: Decreases the time between each summoning cycle</Color>
+- <Color id="dark_red">ღ Abundance: Increases the amount of creatures conjured per cycle</Color>
+- <Color id="dark_aqua">λ Scope: Increases the range in which the Conjurer will sense a player's presence</Color>
 
-- <Color color="#123f89">ʊ Ignorance: Increases the amount of creatures in close vicinity the Conjurer ignores when judging how many
+- <Color id="dark_blue">ʊ Ignorance: Increases the amount of creatures in close vicinity the Conjurer ignores when judging how many
   new ones to summon</Color>
 
 A final feature of the <Color id="light_purple">Conjurer</Color> one should keep in mind is that, when confronted with a

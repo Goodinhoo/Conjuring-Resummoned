@@ -7,11 +7,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -27,32 +26,36 @@ public class BlackstonePedestalBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
-        output.store("Item", ItemStack.OPTIONAL_CODEC, this.renderedItem);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Item", this.renderedItem.saveOptional(registries));
 
         if (linkedFunnel == null) {
-            output.putIntArray("LinkedFunnel", new int[0]);
+            tag.putIntArray("LinkedFunnel", new int[0]);
         } else {
-            output.putIntArray("LinkedFunnel", new int[]{linkedFunnel.getX(), linkedFunnel.getY(), linkedFunnel.getZ()});
+            tag.putIntArray("LinkedFunnel", new int[]{linkedFunnel.getX(), linkedFunnel.getY(), linkedFunnel.getZ()});
         }
 
-        output.putBoolean("Active", active);
+        tag.putBoolean("Active", active);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
-        this.renderedItem = input.read("Item", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("Item")) {
+            this.renderedItem = ItemStack.parse(registries, tag.get("Item")).orElse(ItemStack.EMPTY);
+        } else {
+            this.renderedItem = ItemStack.EMPTY;
+        }
 
-        int[] funnelPos = input.getIntArray("LinkedFunnel").orElse(new int[0]);
+        int[] funnelPos = tag.getIntArray("LinkedFunnel");
         if (funnelPos.length > 0) {
             this.linkedFunnel = new BlockPos(funnelPos[0], funnelPos[1], funnelPos[2]);
         } else {
             this.linkedFunnel = null;
         }
 
-        active = input.getBooleanOr("Active", false);
+        active = tag.getBoolean("Active");
     }
 
     @Override
@@ -93,20 +96,19 @@ public class BlackstonePedestalBlockEntity extends BlockEntity {
         return renderedItem;
     }
 
-    @Override
-    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        if (this.level != null && !this.level.isClientSide()) {
-            if (!this.renderedItem.isEmpty()) {
-                net.minecraft.world.Containers.dropItemStack(this.level, pos.getX(), pos.getY(), pos.getZ(), this.renderedItem);
-            }
+    public void onRemoved() {
+        if (this.level == null || this.level.isClientSide()) return;
 
-            if (this.isLinked()) {
-                if (this.level.getBlockEntity(this.linkedFunnel) instanceof RitualCore core) {
-                    core.removePedestal(pos, this.isActive());
-                }
+        if (!this.renderedItem.isEmpty()) {
+            Containers.dropItemStack(this.level, this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ(), this.renderedItem);
+            this.renderedItem = ItemStack.EMPTY;
+        }
+
+        if (this.isLinked()) {
+            if (this.level.getBlockEntity(this.linkedFunnel) instanceof RitualCore core) {
+                core.removePedestal(this.worldPosition, this.isActive());
             }
         }
-        super.preRemoveSideEffects(pos, state);
     }
 
     @Nullable

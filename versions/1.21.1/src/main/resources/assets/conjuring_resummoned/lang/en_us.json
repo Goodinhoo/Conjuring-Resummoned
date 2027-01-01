@@ -138,5 +138,10 @@
   "jade.conjuring_resummoned.status.unlit": "Unlit",
   "jade.conjuring_resummoned.status.cooldown": "On Cooldown",
   "jade.conjuring_resummoned.progress": "Progress: %s%%",
-  "jade.conjuring_resummoned.pedestals": "Pedestals: %s"
+  "jade.conjuring_resummoned.pedestals": "Pedestals: %s",
+
+  "jei.conjuring_resummoned.soul_weaving.pedestals_caption": "Corners: Pedestals",
+  "jei.conjuring_resummoned.soul_weaving.weaver_hint": "Place the item to transform here",
+  "jei.conjuring_resummoned.soul_weaving.transfer_tag": "Its components (such as enchantments) are kept",
+  "jei.conjuring_resummoned.soul_weaving.essence_hint": "Placed in the same block as the item"
 }

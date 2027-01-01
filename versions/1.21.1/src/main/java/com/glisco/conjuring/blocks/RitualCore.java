@@ -1,10 +1,11 @@
 package com.glisco.conjuring.blocks;
 
-import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.IntArrayTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.List;
 
@@ -18,19 +19,21 @@ public interface RitualCore {
 
     boolean tryStartRitual(Player player);
 
-    default void savePedestals(ValueOutput output, List<BlockPos> pedestals) {
-        var list = output.list("Pedestals", Codec.INT.listOf());
+    default void savePedestals(CompoundTag tag, List<BlockPos> pedestals) {
+        ListTag list = new ListTag();
         for (BlockPos p : pedestals) {
-            list.add(List.of(p.getX(), p.getY(), p.getZ()));
+            list.add(new IntArrayTag(new int[]{p.getX(), p.getY(), p.getZ()}));
         }
+        tag.put("Pedestals", list);
     }
 
-    default void loadPedestals(ValueInput input, List<BlockPos> pedestals) {
-        var list = input.listOrEmpty("Pedestals", Codec.INT.listOf());
+    default void loadPedestals(CompoundTag tag, List<BlockPos> pedestals) {
         pedestals.clear();
-        for (List<Integer> intPos : list) {
-            if (intPos.size() < 3) continue;
-            pedestals.add(new BlockPos(intPos.get(0), intPos.get(1), intPos.get(2)));
+        ListTag list = tag.getList("Pedestals", Tag.TAG_INT_ARRAY);
+        for (int i = 0; i < list.size(); i++) {
+            int[] intPos = list.getIntArray(i);
+            if (intPos.length < 3) continue;
+            pedestals.add(new BlockPos(intPos[0], intPos[1], intPos[2]));
         }
     }
 }

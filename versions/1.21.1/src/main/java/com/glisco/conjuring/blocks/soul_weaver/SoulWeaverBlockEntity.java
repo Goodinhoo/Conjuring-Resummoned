@@ -16,15 +16,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.network.protocol.game.ClientboundStopSoundPacket;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -36,8 +34,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -58,7 +54,7 @@ public class SoulWeaverBlockEntity extends BlockEntity implements RitualCore {
     private final LinearProcessExecutor<SoulWeaverBlockEntity> ritualExecutor;
     private RecipeHolder<SoulWeaverRecipe> cachedRecipe = null;
     @Nullable
-    private Identifier pendingRecipeId = null;
+    private ResourceLocation pendingRecipeId = null;
 
     public SoulWeaverBlockEntity(BlockPos pos, BlockState state) {
         super(ConjuringBlocks.Entities.SOUL_WEAVER.get(), pos, state);
@@ -82,8 +78,7 @@ public class SoulWeaverBlockEntity extends BlockEntity implements RitualCore {
     private RecipeHolder<SoulWeaverRecipe> resolveCachedRecipe(ServerLevel serverLevel) {
         if (pendingRecipeId == null) return null;
         try {
-            ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> key = ResourceKey.create(Registries.RECIPE, pendingRecipeId);
-            return serverLevel.recipeAccess().byKey(key)
+            return serverLevel.getRecipeManager().byKey(pendingRecipeId)
                     .filter(holder -> holder.value() instanceof SoulWeaverRecipe)
                     .map(holder -> {
                         @SuppressWarnings("unchecked")
@@ -97,23 +92,26 @@ public class SoulWeaverBlockEntity extends BlockEntity implements RitualCore {
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
-        loadPedestals(input, pedestals);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        loadPedestals(tag, pedestals);
 
         CompoundTag state = new CompoundTag();
-        state.putBoolean("Running", input.getBooleanOr("Running", false));
-        state.putInt("ProcessTick", input.getIntOr("ProcessTick", 0));
+        state.putBoolean("Running", tag.getBoolean("Running"));
+        state.putInt("ProcessTick", tag.getInt("ProcessTick"));
         ritualExecutor.readState(state);
 
-        this.item = input.read("Item", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+        if (tag.contains("Item")) {
+            this.item = ItemStack.parse(registries, tag.get("Item")).orElse(ItemStack.EMPTY);
+        } else {
+            this.item = ItemStack.EMPTY;
+        }
 
         this.cachedRecipe = null;
         this.pendingRecipeId = null;
-        var recipeId = input.getString("CachedRecipe");
-        if (recipeId.isPresent()) {
+        if (tag.contains("CachedRecipe")) {
             try {
-                this.pendingRecipeId = Identifier.parse(recipeId.get());
+                this.pendingRecipeId = ResourceLocation.parse(tag.getString("CachedRecipe"));
             } catch (Exception ignored) {
                 this.pendingRecipeId = null;
             }
@@ -122,22 +120,22 @@ public class SoulWeaverBlockEntity extends BlockEntity implements RitualCore {
             this.cachedRecipe = resolveCachedRecipe(serverLevel);
         }
 
-        lit = input.getBooleanOr("Lit", false);
+        lit = tag.getBoolean("Lit");
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
-        savePedestals(output, pedestals);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        savePedestals(tag, pedestals);
 
-        output.putBoolean("Running", ritualExecutor.running());
-        output.putInt("ProcessTick", ritualExecutor.getProcessTick());
+        tag.putBoolean("Running", ritualExecutor.running());
+        tag.putInt("ProcessTick", ritualExecutor.getProcessTick());
 
-        output.store("Item", ItemStack.OPTIONAL_CODEC, item);
-        Identifier recipeId = cachedRecipe != null ? cachedRecipe.id().identifier() : pendingRecipeId;
-        if (recipeId != null) output.putString("CachedRecipe", recipeId.toString());
+        tag.put("Item", this.item.saveOptional(registries));
+        ResourceLocation recipeId = cachedRecipe != null ? cachedRecipe.id() : pendingRecipeId;
+        if (recipeId != null) tag.putString("CachedRecipe", recipeId.toString());
 
-        output.putBoolean("Lit", lit);
+        tag.putBoolean("Lit", lit);
     }
 
     public boolean linkPedestal(BlockPos pedestal) {
@@ -212,7 +210,7 @@ public class SoulWeaverBlockEntity extends BlockEntity implements RitualCore {
             index++;
         }
 
-        var recipeOptional = serverLevel.recipeAccess().getRecipeFor(
+        var recipeOptional = serverLevel.getRecipeManager().getRecipeFor(
                 Conjuring.SOUL_WEAVER_RECIPE_TYPE.get(), new ContainerRecipeInput(testInventory), serverLevel);
         if (recipeOptional.isEmpty()) {
             this.cachedRecipe = null;
@@ -221,7 +219,7 @@ public class SoulWeaverBlockEntity extends BlockEntity implements RitualCore {
         }
 
         this.cachedRecipe = recipeOptional.get();
-        this.pendingRecipeId = this.cachedRecipe.id().identifier();
+        this.pendingRecipeId = this.cachedRecipe.id();
         return true;
     }
 
@@ -230,12 +228,6 @@ public class SoulWeaverBlockEntity extends BlockEntity implements RitualCore {
             net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY() + 1.25, worldPosition.getZ(), item);
         }
         ritualExecutor.cancel();
-    }
-
-    @Override
-    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        onBroken();
-        super.preRemoveSideEffects(pos, state);
     }
 
     public double getShakeScaleFactor() {
@@ -337,7 +329,7 @@ public class SoulWeaverBlockEntity extends BlockEntity implements RitualCore {
 
         PROCESS.whenFinishedClient((executor, weaver) -> {
             if (weaver.level == null || !weaver.level.isClientSide()) return;
-            ClientSoundHelper.stopSound(Identifier.withDefaultNamespace("block.beacon.ambient"), SoundSource.BLOCKS);
+            ClientSoundHelper.stopSound(ResourceLocation.withDefaultNamespace("block.beacon.ambient"), SoundSource.BLOCKS);
 
             BlockParticleOption particle = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GILDED_BLACKSTONE.defaultBlockState());
 
@@ -411,11 +403,11 @@ public class SoulWeaverBlockEntity extends BlockEntity implements RitualCore {
             if (world instanceof ServerLevel serverLevel) {
                 var playerList = serverLevel.getServer().getPlayerList();
                 playerList.broadcast(null, pos.getX(), pos.getY(), pos.getZ(), 25, world.dimension(),
-                        new ClientboundLevelParticlesPacket(ParticleTypes.LARGE_SMOKE, false, false,
+                        new ClientboundLevelParticlesPacket(ParticleTypes.LARGE_SMOKE, false,
                                 pos.getX() + 0.5, pos.getY() + 1.15, pos.getZ() + 0.5, 0.15f, 0.15f, 0.15f, 0.05f, 15));
 
                 playerList.broadcast(null, pos.getX(), pos.getY(), pos.getZ(), 25, world.dimension(),
-                        new ClientboundStopSoundPacket(Identifier.withDefaultNamespace("block.beacon.ambient"), SoundSource.BLOCKS));
+                        new ClientboundStopSoundPacket(ResourceLocation.withDefaultNamespace("block.beacon.ambient"), SoundSource.BLOCKS));
             }
 
             world.playSound(null, pos, SoundEvents.WITHER_HURT, SoundSource.BLOCKS, 1f, 0f);

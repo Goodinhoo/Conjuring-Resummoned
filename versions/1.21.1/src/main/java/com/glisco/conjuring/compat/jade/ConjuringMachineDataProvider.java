@@ -7,7 +7,7 @@ import com.glisco.conjuring.blocks.gem_tinkerer.GemTinkererBlockEntity;
 import com.glisco.conjuring.blocks.soul_weaver.SoulWeaverBlockEntity;
 import com.glisco.conjuring.blocks.soulfire_forge.SoulfireForgeBlockEntity;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IServerDataProvider;
 
@@ -21,7 +21,7 @@ public enum ConjuringMachineDataProvider implements IServerDataProvider<BlockAcc
     public static final String PEDESTALS = "conjuring_pedestals";
     public static final String COOLDOWN = "conjuring_cooldown";
 
-    private static final Identifier UID = Conjuring.id("machine_status");
+    private static final ResourceLocation UID = Conjuring.id("machine_status");
 
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
@@ -48,7 +48,7 @@ public enum ConjuringMachineDataProvider implements IServerDataProvider<BlockAcc
     }
 
     @Override
-    public Identifier getUid() {
+    public ResourceLocation getUid() {
         return UID;
     }
 }

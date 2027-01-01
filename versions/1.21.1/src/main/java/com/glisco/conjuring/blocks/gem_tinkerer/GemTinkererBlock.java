@@ -1,18 +1,21 @@
 package com.glisco.conjuring.blocks.gem_tinkerer;
 
 import com.glisco.conjuring.blocks.ConjuringBlocks;
+import com.glisco.conjuring.shim.Interactions;
 import com.glisco.conjuring.shim.ItemOps;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -51,6 +54,11 @@ public class GemTinkererBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
@@ -68,11 +76,21 @@ public class GemTinkererBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && !world.isClientSide()) {
+            if (world.getBlockEntity(pos) instanceof GemTinkererBlockEntity tinkerer) {
+                tinkerer.dropContents();
+            }
+        }
+        super.onRemove(state, world, pos, newState, movedByPiston);
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack itemStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         // We don't allow offhand because it confuses people
-        if (hand == InteractionHand.OFF_HAND) return InteractionResult.PASS;
-        if (itemStack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
-        return handleUse(state, world, pos, player, hand, hit);
+        if (hand == InteractionHand.OFF_HAND) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (itemStack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return Interactions.toItemResult(handleUse(state, world, pos, player, hand, hit), world.isClientSide());
     }
 
     @Override

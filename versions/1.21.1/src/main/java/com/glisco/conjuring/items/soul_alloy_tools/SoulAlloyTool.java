@@ -29,7 +29,7 @@ public interface SoulAlloyTool {
     }
 
     static void toggleEnabledState(ItemStack stack) {
-        Data.update(stack, tag -> tag.putBoolean(SECONDARY_ENABLED_KEY, !tag.getBooleanOr(SECONDARY_ENABLED_KEY, false)));
+        Data.update(stack, tag -> tag.putBoolean(SECONDARY_ENABLED_KEY, !tag.getBoolean(SECONDARY_ENABLED_KEY)));
     }
 
     static boolean isSecondaryEnabled(ItemStack stack) {
@@ -38,7 +38,7 @@ public interface SoulAlloyTool {
 
     static void addModifier(ItemStack stack, SoulAlloyModifier modifier) {
         Data.updateCompound(stack, MODIFIERS_KEY, tag -> {
-            int level = tag.getIntOr(modifier.name(), 0);
+            int level = tag.getInt(modifier.name());
             tag.putInt(modifier.name(), level + 1);
         });
     }
@@ -51,8 +51,8 @@ public interface SoulAlloyTool {
         if (getModifierLevel(stack, modifier) >= 3) return false;
 
         int total = 0;
-        for (String key : modifierTag.keySet()) {
-            total += modifierTag.getIntOr(key, 0);
+        for (String key : modifierTag.getAllKeys()) {
+            total += modifierTag.getInt(key);
         }
         return total < 5;
     }
@@ -79,10 +79,10 @@ public interface SoulAlloyTool {
         if (!root.contains(MODIFIERS_KEY)) return List.of();
 
         var tooltip = new ArrayList<Component>();
-        var modifiers = root.getCompoundOrEmpty(MODIFIERS_KEY);
+        var modifiers = root.getCompound(MODIFIERS_KEY);
 
-        for (String key : modifiers.keySet()) {
-            int levelValue = modifiers.getIntOr(key, 0);
+        for (String key : modifiers.getAllKeys()) {
+            int levelValue = modifiers.getInt(key);
             var level = "\u25CF".repeat(Math.max(0, levelValue));
 
             var modifier = SoulAlloyModifier.valueOf(key);
@@ -102,7 +102,7 @@ public interface SoulAlloyTool {
     static int getModifierLevel(ItemStack stack, SoulAlloyModifier modifier) {
         CompoundTag root = Data.get(stack);
         if (!root.contains(MODIFIERS_KEY)) return 0;
-        return root.getCompoundOrEmpty(MODIFIERS_KEY).getIntOr(modifier.name(), 0);
+        return root.getCompound(MODIFIERS_KEY).getInt(modifier.name());
     }
 
     static Map<SoulAlloyModifier, Integer> getModifiers(ItemStack stack) {
@@ -110,8 +110,8 @@ public interface SoulAlloyTool {
         if (root.isEmpty()) return Map.of();
 
         var modifierMap = new HashMap<SoulAlloyModifier, Integer>();
-        var modifierTag = root.getCompoundOrEmpty(MODIFIERS_KEY);
-        modifierTag.keySet().forEach(s -> modifierMap.put(SoulAlloyModifier.valueOf(s), modifierTag.getIntOr(s, 0)));
+        var modifierTag = root.getCompound(MODIFIERS_KEY);
+        modifierTag.getAllKeys().forEach(s -> modifierMap.put(SoulAlloyModifier.valueOf(s), modifierTag.getInt(s)));
         return modifierMap;
     }
 

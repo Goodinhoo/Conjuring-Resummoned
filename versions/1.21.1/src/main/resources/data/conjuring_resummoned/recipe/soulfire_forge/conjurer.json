@@ -1,17 +1,21 @@
 {
-    "type":  "conjuring_resummoned:soulfire_forge",
-    "pattern":  [
-                    "sss",
-                    "ses",
-                    "sss"
-                ],
-    "key":  {
-                "s":  "conjuring_resummoned:soul_alloy",
-                "e":  "conjuring_resummoned:conjuration_essence"
-            },
-    "smeltTime":  1200,
-    "result":  {
-                   "id":  "conjuring_resummoned:conjurer",
-                   "count":  1
-               }
+    "type": "conjuring_resummoned:soulfire_forge",
+    "pattern": [
+        "sss",
+        "ses",
+        "sss"
+    ],
+    "key": {
+        "s": {
+            "item": "conjuring_resummoned:soul_alloy"
+        },
+        "e": {
+            "item": "conjuring_resummoned:conjuration_essence"
+        }
+    },
+    "smeltTime": 1200,
+    "result": {
+        "id": "conjuring_resummoned:conjurer",
+        "count": 1
+    }
 }

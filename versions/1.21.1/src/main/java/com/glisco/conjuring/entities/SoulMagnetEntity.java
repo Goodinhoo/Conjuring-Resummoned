@@ -46,7 +46,7 @@ public class SoulMagnetEntity extends SoulEntity {
 
         super.tick();
 
-        if (this.level().getBlockState(this.blockPosition()).isSolidRender()) {
+        if (this.level().getBlockState(this.blockPosition()).isSolidRender(this.level(), this.blockPosition())) {
             ticksInBlock++;
         } else {
             ticksInBlock = 0;
@@ -60,7 +60,7 @@ public class SoulMagnetEntity extends SoulEntity {
             item.setDeltaMovement(difference);
 
             if (this.level().isClientSide() && difference.length() > 0.5) {
-                ParticleOptions dust = new DustParticleOptions(0x80FFFF, 0.5f);
+                ParticleOptions dust = new DustParticleOptions(net.minecraft.world.phys.Vec3.fromRGB24(0x80FFFF).toVector3f(), 0.5f);
                 ClientParticles.setParticleCount(45);
                 ClientParticles.spawnLine(dust, this.level(), this.position(), item.position(), 0);
             }

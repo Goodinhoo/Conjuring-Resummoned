@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "conjuring_resummoned:block/gem_tinkerer"
+      "model": "conjuring_resummoned:block/gem_tinkerer_empty"
     }
   }
 }

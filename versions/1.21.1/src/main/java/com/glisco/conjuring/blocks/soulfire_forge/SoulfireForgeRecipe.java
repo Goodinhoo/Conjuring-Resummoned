@@ -1,14 +1,11 @@
 package com.glisco.conjuring.blocks.soulfire_forge;
 
 import com.glisco.conjuring.Conjuring;
-import com.glisco.conjuring.blocks.ConjuringBlocks;
-import com.mojang.serialization.DataResult;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -21,10 +18,8 @@ import java.util.Map;
 
 public class SoulfireForgeRecipe implements Recipe<RecipeInput> {
 
-    private static final RecipeBookCategory BOOK_CATEGORY = new RecipeBookCategory();
-
     private final List<Ingredient> inputs;
-    private final ItemStackTemplate result;
+    private final ItemStack result;
     private final int smeltTime;
 
     @Override
@@ -38,12 +33,12 @@ public class SoulfireForgeRecipe implements Recipe<RecipeInput> {
     }
 
     @Override
-    public String group() {
+    public String getGroup() {
         return "";
     }
 
-    public SoulfireForgeRecipe(ItemStackTemplate result, int smeltTime, List<Ingredient> inputs) {
-        this.result = result;
+    public SoulfireForgeRecipe(ItemStack result, int smeltTime, List<Ingredient> inputs) {
+        this.result = result.copy();
         this.smeltTime = smeltTime;
         this.inputs = inputs;
     }
@@ -70,31 +65,36 @@ public class SoulfireForgeRecipe implements Recipe<RecipeInput> {
     }
 
     @Override
-    public ItemStack assemble(RecipeInput input) {
+    public ItemStack assemble(RecipeInput input, HolderLookup.Provider registries) {
         return ItemStack.EMPTY;
     }
 
     @Override
-    public PlacementInfo placementInfo() {
-        return PlacementInfo.NOT_PLACEABLE;
+    public boolean canCraftInDimensions(int width, int height) {
+        return true;
     }
 
     @Override
-    public RecipeBookCategory recipeBookCategory() {
-        return BOOK_CATEGORY;
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
+        return result.copy();
     }
 
     public ItemStack getResult() {
-        return result.create();
+        return result.copy();
     }
 
     public List<Ingredient> getInputs() {
         return this.inputs;
     }
 
-    @SuppressWarnings("unchecked")
-    public List<Ingredient> getIngredients() {
-        return (List<Ingredient>) (Object) this.inputs;
+    @Override
+    public NonNullList<Ingredient> getIngredients() {
+        NonNullList<Ingredient> list = NonNullList.withSize(inputs.size(), Ingredient.EMPTY);
+        for (int i = 0; i < inputs.size(); i++) {
+            Ingredient ingredient = inputs.get(i);
+            if (ingredient != null) list.set(i, ingredient);
+        }
+        return list;
     }
 
     public SoulfireForgeRecipeModel toModel() {
@@ -129,12 +129,12 @@ public class SoulfireForgeRecipe implements Recipe<RecipeInput> {
     }
 
     @Override
-    public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
+    public RecipeSerializer<?> getSerializer() {
         return Conjuring.SOULFIRE_FORGE_RECIPE_SERIALIZER.get();
     }
 
     @Override
-    public RecipeType<? extends Recipe<RecipeInput>> getType() {
+    public RecipeType<?> getType() {
         return Conjuring.SOULFIRE_FORGE_RECIPE_TYPE.get();
     }
 

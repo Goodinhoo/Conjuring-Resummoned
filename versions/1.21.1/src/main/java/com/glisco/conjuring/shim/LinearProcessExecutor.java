@@ -77,7 +77,7 @@ public class LinearProcessExecutor<T> {
     }
 
     public void readState(CompoundTag tag) {
-        running = tag.getBooleanOr("Running", false);
-        processTick = tag.getIntOr("ProcessTick", 0);
+        running = tag.getBoolean("Running");
+        processTick = tag.getInt("ProcessTick");
     }
 }

@@ -138,5 +138,10 @@
   "jade.conjuring_resummoned.status.unlit": "Aus",
   "jade.conjuring_resummoned.status.cooldown": "Abklingzeit",
   "jade.conjuring_resummoned.progress": "Fortschritt: %s%%",
-  "jade.conjuring_resummoned.pedestals": "Säulen: %s"
+  "jade.conjuring_resummoned.pedestals": "Säulen: %s",
+
+  "jei.conjuring_resummoned.soul_weaving.pedestals_caption": "Ecken: Sockel",
+  "jei.conjuring_resummoned.soul_weaving.weaver_hint": "Das zu verwandelnde Item hier platzieren",
+  "jei.conjuring_resummoned.soul_weaving.transfer_tag": "Seine Komponenten (wie Verzauberungen) bleiben erhalten",
+  "jei.conjuring_resummoned.soul_weaving.essence_hint": "Wird im selben Block wie das Item platziert"
 }

@@ -47,7 +47,7 @@ Each Minecraft version has its own independent development environment and build
 
 | Minecraft | NeoForge | Java | Mod Version | Status |
 |:--:|:--:|:--:|:--|:--:|
-| 1.21.1 | 21.1.235 | 21 | `1.0.0-1.21.1` | ⏳ Pending port |
+| 1.21.1 | 21.1.235 | 21 | `1.0.0-1.21.1` | ✅ Complete |
 | 26.1.2 | 26.1.2.130 | 25 | `2.0.0-26.2.1` | ✅ Complete |
 | 26.2 | 26.2.0.93 | 25 | `3.0.0-26.2` | ✅ Complete |
 | 26.3 | 26.3.0.103 | 25 | `4.0.0-26.3` | ✅ Complete |

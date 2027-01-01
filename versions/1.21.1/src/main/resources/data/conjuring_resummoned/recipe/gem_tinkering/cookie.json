@@ -1,14 +1,24 @@
 {
-    "type":  "conjuring_resummoned:gem_tinkering",
-    "inputs":  [
-                   "conjuring_resummoned:soul_alloy",
-                   "minecraft:obsidian",
-                   "minecraft:obsidian",
-                   "minecraft:wheat",
-                   "minecraft:wheat"
-               ],
-    "result":  {
-                   "id":  "minecraft:cookie",
-                   "count":  1
-               }
+    "type": "conjuring_resummoned:gem_tinkering",
+    "inputs": [
+        {
+            "item": "conjuring_resummoned:soul_alloy"
+        },
+        {
+            "item": "minecraft:obsidian"
+        },
+        {
+            "item": "minecraft:obsidian"
+        },
+        {
+            "item": "minecraft:wheat"
+        },
+        {
+            "item": "minecraft:wheat"
+        }
+    ],
+    "result": {
+        "id": "minecraft:cookie",
+        "count": 1
+    }
 }
