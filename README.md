@@ -1,139 +1,73 @@
+<div align="center">
 
+<img src="https://media.forgecdn.net/attachments/description/null/description_6765ff4c-46c3-4192-84da-69f120abf6a4.png" alt="Conjuring Resummoned" width="100%">
 
-\<div align="center">
+<br>
 
-\<img src="[https://media.forgecdn.net/attachments/description/null/description_6765ff4c-46c3-4192-84da-69f120abf6a4.png](https://media.forgecdn.net/attachments/description/null/description_6765ff4c-46c3-4192-84da-69f120abf6a4.png)" alt="Conjuring Resummoned" width="100%">
+<h3>A multi-version NeoForge project</h3>
 
-\<br>
+<p><strong>One project. Multiple Minecraft versions. Independent development environments.</strong></p>
 
-### A multi-version NeoForge project
+<p>
+  <img src="https://img.shields.io/badge/Minecraft-Multi--Version-6d4aff?style=for-the-badge&logo=minecraft&logoColor=white" alt="Minecraft Multi-Version">
+  <img src="https://img.shields.io/badge/Modloader-NeoForge-orange?style=for-the-badge" alt="NeoForge">
+  <img src="https://img.shields.io/badge/Java-21%20%7C%2025-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License">
+</p>
 
-\<p>   \<strong>One project. Multiple Minecraft versions. Independent development environments.\</strong> \</p>
+<p>
+  <a href="#about">About</a> ·
+  <a href="#versions">Versions</a> ·
+  <a href="#requirements">Requirements</a> ·
+  <a href="#setup">Setup</a> ·
+  <a href="#building">Building</a> ·
+  <a href="#structure">Structure</a> ·
+  <a href="#license">License</a>
+</p>
 
-\<p>   \<img src="[https://img.shields.io/badge/Minecraft-Multi--Version-6d4aff?style=for-the-badge&logo=minecraft&logoColor=white](https://img.shields.io/badge/Minecraft-Multi--Version-6d4aff?style=for-the-badge\&logo=minecraft\&logoColor=white)" alt="Minecraft Multi-Version">   \<img src="[https://img.shields.io/badge/Modloader-NeoForge-orange?style=for-the-badge](https://img.shields.io/badge/Modloader-NeoForge-orange?style=for-the-badge)" alt="NeoForge">   \<img src="[https://img.shields.io/badge/Java-21%20%7C%2025-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white](https://img.shields.io/badge/Java-21%20%7C%2025-ED8B00?style=for-the-badge\&logo=openjdk\&logoColor=white)" alt="Java">   \<img src="[https://img.shields.io/badge/License-MIT-blue?style=for-the-badge](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)" alt="MIT License"> \</p>
-
-\<p>
-&#x20; \<a href="#about">About\</a> •
-&#x20; \<a href="#versions">Versions\</a> •
-&#x20; \<a href="#requirements">Requirements\</a> •
-&#x20; \<a href="#installation">Installation\</a> •
-&#x20; \<a href="#building">Building\</a> •
-&#x20; \<a href="#structure">Structure\</a> •
-&#x20; \<a href="#license">License\</a>
-\</p>
-
-\</div>
+</div>
 
 ---
 
-\<h2 id="about">✦ About the Project\</h2>
+## ✦ About
 
 **Conjuring Resummoned** is a multi-version NeoForge project based on the original Conjuring mod.
 
-The project is designed to support multiple Minecraft versions within a single Gradle workspace, keeping each version's source code, dependencies, configuration and development environment independent.
+The project is designed to support multiple Minecraft versions within a single Gradle workspace. Each version maintains its own source code, dependencies, configuration and development environment.
 
-The original Fabric project is preserved in the \<code>conjuring/\</code> directory, while the NeoForge ports are maintained separately under \<code>versions/\</code>.
+The original Fabric project is preserved in `conjuring/`, while the NeoForge ports are maintained separately under `versions/`.
 
-\<h2 id="versions">✦ Supported Versions\</h2>
+## ✦ Supported Versions
 
 Each Minecraft version has its own independent development environment and build configuration.
 
-\<table>
-&#x20; \<thead>
-&#x20;   \<tr>
-&#x20;     \<th align="center">Minecraft\</th>
-&#x20;     \<th align="center">NeoForge\</th>
-&#x20;     \<th align="center">Java\</th>
-&#x20;     \<th align="center">Mod Version\</th>
-&#x20;     \<th align="center">Status\</th>
-&#x20;   \</tr>
-&#x20; \</thead>
-&#x20; \<tbody>
-&#x20;   \<tr>
-&#x20;     \<td align="center">1.21.1\</td>
-&#x20;     \<td align="center">21.1.235\</td>
-&#x20;     \<td align="center">21\</td>
-&#x20;     \<td>\<code>1.0.0-1.21.1\</code>\</td>
-&#x20;     \<td align="center">⏳ Pending port\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td align="center">26.1.2\</td>
-&#x20;     \<td align="center">26.1.2.130\</td>
-&#x20;     \<td align="center">25\</td>
-&#x20;     \<td>\<code>2.0.0-26.2.1\</code>\</td>
-&#x20;     \<td align="center">✅ Complete\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td align="center">26.2\</td>
-&#x20;     \<td align="center">26.2.0.93\</td>
-&#x20;     \<td align="center">25\</td>
-&#x20;     \<td>\<code>3.0.0-26.2\</code>\</td>
-&#x20;     \<td align="center">✅ Complete\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td align="center">26.3\</td>
-&#x20;     \<td align="center">26.3.0.103\</td>
-&#x20;     \<td align="center">25\</td>
-&#x20;     \<td>\<code>4.0.0-26.3\</code>\</td>
-&#x20;     \<td align="center">✅ Complete\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td align="center">26.4\</td>
-&#x20;     \<td align="center">26.4.0.34-beta\</td>
-&#x20;     \<td align="center">25\</td>
-&#x20;     \<td>\<code>5.0.0-26.4\</code>\</td>
-&#x20;     \<td align="center">✅ Complete\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td align="center">26.4.1\</td>
-&#x20;     \<td align="center">26.4.1.5-beta\</td>
-&#x20;     \<td align="center">25\</td>
-&#x20;     \<td>\<code>6.0.0-26.4.1\</code>\</td>
-&#x20;     \<td align="center">✅ Complete\</td>
-&#x20;   \</tr>
-&#x20; \</tbody>
-\</table>
+| Minecraft | NeoForge | Java | Mod Version | Status |
+|:--:|:--:|:--:|:--|:--:|
+| 1.21.1 | 21.1.235 | 21 | `1.0.0-1.21.1` | ⏳ Pending port |
+| 26.1.2 | 26.1.2.130 | 25 | `2.0.0-26.2.1` | ✅ Complete |
+| 26.2 | 26.2.0.93 | 25 | `3.0.0-26.2` | ✅ Complete |
+| 26.3 | 26.3.0.103 | 25 | `4.0.0-26.3` | ✅ Complete |
+| 26.4 | 26.4.0.34-beta | 25 | `5.0.0-26.4` | ✅ Complete |
+| 26.4.1 | 26.4.1.5-beta | 25 | `6.0.0-26.4.1` | ✅ Complete |
 
-\<blockquote>
-&#x20; \<strong>Note:\</strong> Minecraft 1.21.1 currently contains a copy of the source structure awaiting its NeoForge port. The other listed versions have their ports completed.
-\</blockquote>
+> **Note:** Minecraft 1.21.1 currently contains a copy of the source structure awaiting its NeoForge port. The other listed versions have their ports completed.
 
-\<h2 id="requirements">✦ Requirements\</h2>
+## ✦ Requirements
 
-\<table>
-&#x20; \<thead>
-&#x20;   \<tr>
-&#x20;     \<th>Requirement\</th>
-&#x20;     \<th>Version / Details\</th>
-&#x20;   \</tr>
-&#x20; \</thead>
-&#x20; \<tbody>
-&#x20;   \<tr>
-&#x20;     \<td>Java Development Kit\</td>
-&#x20;     \<td>JDK 21 for Minecraft 1.21.1\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td>Java Development Kit\</td>
-&#x20;     \<td>JDK 25 for Minecraft 26.x\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td>Gradle\</td>
-&#x20;     \<td>Gradle Wrapper included in the repository\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td>IDE\</td>
-&#x20;     \<td>IntelliJ IDEA or another Gradle-compatible IDE\</td>
-&#x20;   \</tr>
-&#x20; \</tbody>
-\</table>
+| Requirement | Version / Details |
+|:--|:--|
+| Java Development Kit | JDK 21 for Minecraft 1.21.1 |
+| Java Development Kit | JDK 25 for Minecraft 26.x |
+| Gradle | Gradle Wrapper included in the repository |
+| IDE | IntelliJ IDEA or another Gradle-compatible IDE |
 
-\<h3>Java Toolchains\</h3>
+### Java Toolchains
 
 The project uses Gradle Java Toolchains to select the appropriate Java version for each Minecraft version.
 
-Gradle can provision the required toolchain automatically when configured and available. There is no need to manually change \<code>JAVA_HOME\</code> for every version.
+Gradle can provision the required toolchain automatically when configured and available. There is no need to manually change `JAVA_HOME` for every version.
 
-\<h2 id="installation">✦ Project Setup\</h2>
+## ✦ Setup
 
 Clone the repository:
 
@@ -146,31 +80,32 @@ Open the project in IntelliJ IDEA and import it as a Gradle project.
 
 Allow Gradle to synchronise the project and configure the required Java toolchains.
 
-\<h3>Dependencies\</h3>
+### Dependencies
 
 Dependencies are configured independently for each Minecraft version.
 
 The project uses CurseMaven for dependencies such as:
 
-\<ul>   \<li>JEI — Just Enough Items\</li>   \<li>MezzConfig\</li>   \<li>Jade\</li>   \<li>GuideME\</li> \</ul>
+- JEI — Just Enough Items
+- MezzConfig
+- Jade
+- GuideME
 
-These dependencies are declared in the corresponding version's \<code>build.gradle\</code> file.
+These dependencies are declared in the corresponding version's `build.gradle` file.
 
-The following versions include CurseMaven dependency declarations:
+The following version directories include CurseMaven dependency declarations:
 
-\<ul>
-&#x20; \<li>\<code>versions/26.1.2/build.gradle\</code>\</li>
-&#x20; \<li>\<code>versions/26.2/build.gradle\</code>\</li>
-&#x20; \<li>\<code>versions/26.3/build.gradle\</code>\</li>
-&#x20; \<li>\<code>versions/26.4/build.gradle\</code>\</li>
-&#x20; \<li>\<code>versions/26.4.1/build.gradle\</code>\</li>
-\</ul>
+- `versions/26.1.2/build.gradle`
+- `versions/26.2/build.gradle`
+- `versions/26.3/build.gradle`
+- `versions/26.4/build.gradle`
+- `versions/26.4.1/build.gradle`
 
-\<h2 id="building">✦ Building & Running\</h2>
+## ✦ Building & Running
 
 All commands should be executed from the project root directory.
 
-\<h3>Build a Specific Version\</h3>
+### Build a Specific Version
 
 Build Minecraft 26.1.2:
 
@@ -178,42 +113,22 @@ Build Minecraft 26.1.2:
 .\gradlew.bat :versions:26.1.2:build
 ```
 
-\<h3>Run the Minecraft Client\</h3>
+### Run the Minecraft Client
 
 ```powershell
 .\gradlew.bat :versions:26.1.2:runClient
 ```
 
-\<h3>Version-Specific Root Tasks\</h3>
+### Version-Specific Root Tasks
 
 The root project also provides convenient version-specific tasks:
 
-\<table>
-&#x20; \<thead>
-&#x20;   \<tr>
-&#x20;     \<th>Command\</th>
-&#x20;     \<th>Description\</th>
-&#x20;   \</tr>
-&#x20; \</thead>
-&#x20; \<tbody>
-&#x20;   \<tr>
-&#x20;     \<td>\<code>jar_26.1.2\</code>\</td>
-&#x20;     \<td>Builds the mod JAR\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td>\<code>runClient_26.1.2\</code>\</td>
-&#x20;     \<td>Launches the Minecraft client\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td>\<code>runServer_26.1.2\</code>\</td>
-&#x20;     \<td>Launches the Minecraft server\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td>\<code>runData_26.1.2\</code>\</td>
-&#x20;     \<td>Runs data generation\</td>
-&#x20;   \</tr>
-&#x20; \</tbody>
-\</table>
+| Task | Description |
+|:--|:--|
+| `jar_26.1.2` | Builds the mod JAR |
+| `runClient_26.1.2` | Launches the Minecraft client |
+| `runServer_26.1.2` | Launches the Minecraft server |
+| `runData_26.1.2` | Runs data generation |
 
 Example:
 
@@ -231,14 +146,14 @@ You can also execute the module tasks directly:
 .\gradlew.bat :versions:26.1.2:build
 ```
 
-Replace \<code>26.1.2\</code> with the desired version.
+Replace `26.1.2` with the desired version.
 
-\<h2 id="structure">✦ Project Structure\</h2>
+## ✦ Project Structure
 
 The repository is organized into a shared root configuration and independent Minecraft version modules.
 
-\<details>
-&#x20; \<summary>\<strong>View complete project structure\</strong>\</summary>
+<details>
+<summary><strong>View complete project structure</strong></summary>
 
 ```text
 Conjuring-Resummoned/
@@ -281,38 +196,18 @@ versions/<minecraft-version>/
 └── gradle.properties
 ```
 
-\</details>
+</details>
 
-\<h3>Shared Gradle Configuration\</h3>
+### Shared Gradle Configuration
 
-\<table>
-&#x20; \<thead>
-&#x20;   \<tr>
-&#x20;     \<th>File / Directory\</th>
-&#x20;     \<th>Purpose\</th>
-&#x20;   \</tr>
-&#x20; \</thead>
-&#x20; \<tbody>
-&#x20;   \<tr>
-&#x20;     \<td>\<code>settings.gradle\</code>\</td>
-&#x20;     \<td>Defines the project structure and included version modules.\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td>\<code>build.gradle\</code>\</td>
-&#x20;     \<td>Contains shared build logic and tasks.\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td>\<code>gradle.properties\</code>\</td>
-&#x20;     \<td>Contains shared Gradle properties.\</td>
-&#x20;   \</tr>
-&#x20;   \<tr>
-&#x20;     \<td>\<code>gradle/\</code>\</td>
-&#x20;     \<td>Contains Gradle wrapper configuration.\</td>
-&#x20;   \</tr>
-&#x20; \</tbody>
-\</table>
+| File / Directory | Purpose |
+|:--|:--|
+| `settings.gradle` | Defines the project structure and included version modules. |
+| `build.gradle` | Contains shared build logic and tasks. |
+| `gradle.properties` | Contains shared Gradle properties. |
+| `gradle/` | Contains Gradle wrapper configuration. |
 
-\<h2>✦ Mod Metadata\</h2>
+## ✦ Mod Metadata
 
 Each version maintains its own metadata template:
 
@@ -320,24 +215,22 @@ Each version maintains its own metadata template:
 versions/<minecraft-version>/src/main/templates/META-INF/neoforge.mods.toml
 ```
 
-The \<code>generateModMetadata\</code> task expands the template using shared and version-specific Gradle properties.
+The `generateModMetadata` task expands the template using shared and version-specific Gradle properties.
 
 Properties include:
 
-\<ul>
-&#x20; \<li>\<code>minecraft_version_range\</code>\</li>
-&#x20; \<li>\<code>neo_version\</code>\</li>
-&#x20; \<li>\<code>neo_version_range\</code>\</li>
-&#x20; \<li>\<code>mod_version\</code>\</li>
-\</ul>
+- `minecraft_version_range`
+- `neo_version`
+- `neo_version_range`
+- `mod_version`
 
-This allows each build to generate the appropriate \<code>neoforge.mods.toml\</code> without manually maintaining separate generated metadata files.
+This allows each build to generate the appropriate `neoforge.mods.toml` without manually maintaining separate generated metadata files.
 
-\<h2>✦ Git & Generated Files\</h2>
+## ✦ Git & Generated Files
 
 The repository ignores generated build files and local development data.
 
-The \<code>.gitignore\</code> includes:
+The `.gitignore` includes:
 
 ```gitignore
 .gradle/
@@ -348,35 +241,30 @@ build/generated/sources/modMetadata/
 
 These directories contain generated Gradle files, build outputs, development run environments and generated metadata. They should not be committed to the repository.
 
-\<h2>✦ Development Notes\</h2>
+## ✦ Development Notes
 
-\<ul>
-&#x20; \<li>The original Fabric project is preserved in \<code>conjuring/\</code>.\</li>
-&#x20; \<li>Each NeoForge version is maintained independently under \<code>versions/\</code>.\</li>
-&#x20; \<li>Shared Gradle configuration is kept at the project root.\</li>
-&#x20; \<li>Version-specific dependencies and metadata are configured within their respective directories.\</li>
-&#x20; \<li>Java Toolchains are used to select the appropriate Java version for each Minecraft release.\</li>
-\</ul>
+- The original Fabric project is preserved in `conjuring/`.
+- Each NeoForge version is maintained independently under `versions/`.
+- Shared Gradle configuration is kept at the project root.
+- Version-specific dependencies and metadata are configured within their respective directories.
+- Java Toolchains are used to select the appropriate Java version for each Minecraft release.
 
-For pending work and development tasks, see \<a href="TODO.md">\<code>TODO.md\</code>\</a>.
+For pending work and development tasks, see [`TODO.md`](TODO.md).
 
-\<h2 id="license">✦ License\</h2>
+## ✦ License
 
-This project is distributed under the \<strong>MIT License\</strong>.
+This project is distributed under the **MIT License**.
 
-See the \<a href="LICENSE">LICENSE\</a> file for the complete license text.
+See the [`LICENSE`](LICENSE) file for the complete license text.
 
 ---
 
-\<div align="center">
+<div align="center">
 
-\<img src="[https://media.forgecdn.net/attachments/description/null/description_6765ff4c-46c3-4192-84da-69f120abf6a4.png](https://media.forgecdn.net/attachments/description/null/description_6765ff4c-46c3-4192-84da-69f120abf6a4.png)" alt="Conjuring" width="65%">
+<strong>Conjuring Resummoned</strong>
 
-\<br>
+<br>
 
-\<strong>Conjuring Resummoned\</strong>
+<sub>One project. Multiple Minecraft versions. Independent development environments.</sub>
 
-\<sub>One project. Multiple Minecraft versions. Independent development environments.\</sub>
-
-\</div>
-
+</div>
