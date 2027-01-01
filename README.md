@@ -29,6 +29,8 @@
 
 ---
 
+<a name="about"></a>
+
 ## ✦ About
 
 **Conjuring Resummoned** is a multi-version NeoForge project based on the original Conjuring mod.
@@ -36,6 +38,8 @@
 The project is designed to support multiple Minecraft versions within a single Gradle workspace. Each version maintains its own source code, dependencies, configuration and development environment.
 
 The original Fabric project is preserved in `conjuring/`, while the NeoForge ports are maintained separately under `versions/`.
+
+<a name="versions"></a>
 
 ## ✦ Supported Versions
 
@@ -52,6 +56,8 @@ Each Minecraft version has its own independent development environment and build
 
 > **Note:** Minecraft 1.21.1 currently contains a copy of the source structure awaiting its NeoForge port. The other listed versions have their ports completed.
 
+<a name="requirements"></a>
+
 ## ✦ Requirements
 
 | Requirement | Version / Details |
@@ -66,6 +72,8 @@ Each Minecraft version has its own independent development environment and build
 The project uses Gradle Java Toolchains to select the appropriate Java version for each Minecraft version.
 
 Gradle can provision the required toolchain automatically when configured and available. There is no need to manually change `JAVA_HOME` for every version.
+
+<a name="setup"></a>
 
 ## ✦ Setup
 
@@ -100,6 +108,8 @@ The following version directories include CurseMaven dependency declarations:
 - `versions/26.3/build.gradle`
 - `versions/26.4/build.gradle`
 - `versions/26.4.1/build.gradle`
+
+<a name="building"></a>
 
 ## ✦ Building & Running
 
@@ -147,6 +157,8 @@ You can also execute the module tasks directly:
 ```
 
 Replace `26.1.2` with the desired version.
+
+<a name="structure"></a>
 
 ## ✦ Project Structure
 
@@ -250,6 +262,8 @@ These directories contain generated Gradle files, build outputs, development run
 - Java Toolchains are used to select the appropriate Java version for each Minecraft release.
 
 For pending work and development tasks, see [`TODO.md`](TODO.md).
+
+<a name="license"></a>
 
 ## ✦ License
 
