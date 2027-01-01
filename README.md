@@ -195,3 +195,18 @@ No IntelliJ: **File > Open** na pasta raiz e importe como projeto Gradle.
 - O JDK 21 (1.21.1) e o JDK 25 (26.x) sao provisionados automaticamente; nao e preciso
   trocar `JAVA_HOME`.
 - `.gradle/`, `build/`, `run/` e `build/generated/sources/modMetadata/` estao no `.gitignore`.
+
+
+
+## 📜 License
+
+This project is distributed under the **MIT License**.
+
+Copyright (c) 2027 Goodinhoo
+
+For the complete license terms, see the [`LICENSE`](LICENSE) file.
+
+---
+
+**Third-party content:** Original concepts, textures, designs, and
+mechanics remain credited to their respective authors.
